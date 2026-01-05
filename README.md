@@ -1,0 +1,1 @@
+A repository dedicated to sharing exam review materials for Professor dcg’s Quantum Mechanics and Statistical Mechanics courses at Tsinghua University. Special thanks to @isQingyun for the collaboration!
