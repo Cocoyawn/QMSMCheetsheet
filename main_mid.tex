@@ -1,0 +1,477 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Quantum Mechanics Cheat Sheet : Mid
+%
+% 编译方式: 请使用 XeLaTeX 或 LuaLaTeX 编译
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt,landscape]{article}
+% --- 中文与数学包 ---
+\usepackage[fontset=ubuntu]{ctex} % 必须用 XeLaTeX/LuaLaTeX 编译
+\usepackage{amssymb,amsmath,amsthm,amsfonts}
+% --- 布局包 ---
+\usepackage{multicol,multirow}
+\usepackage{calc}
+\usepackage{ifthen}
+\usepackage[landscape]{geometry}
+\usepackage{booktabs} % 好看的表格
+% --- 其他 ---
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue]{hyperref}
+\usepackage{enumitem} % <-- 1. 添加这个宏包
+\usepackage{color}  %导言区调用color宏包
+\setlist{nosep}
+% 模板中的页面设置 (Page geometry from main.tex)
+% \ifthenelse{\lengthtest { \paperwidth = 11in}}
+%     { \geometry{top=.5in,left=.5in,right=.5in,bottom=.5in} }
+% 	{\ifthenelse{ \lengthtest{ \paperwidth = 297mm}}
+% 		{\geometry{top=1cm,left=1cm,right=1cm,bottom=1cm} }
+% 		{\geometry{top=1cm,left=1cm,right=1cm,bottom=1cm} }
+% 	}
+\ifthenelse{\lengthtest { \paperwidth = 11in}}
+    { \geometry{top=0.05in,left=0.05in,right=0.05in,bottom=0.05in} }
+	{\ifthenelse{ \lengthtest{ \paperwidth = 297mm}}
+		{\geometry{top=0.2cm,left=0.2cm,right=0.2cm,bottom=0.2cm} }
+		{\geometry{top=0.2cm,left=0.2cm,right=0.2cm,bottom=0.2cm} }
+	}
+\pagestyle{empty} % 无页眉页脚
+
+% 模板中的章节样式 (Section formatting from main.tex)
+\makeatletter
+\renewcommand{\subsection}{\@startsection{section}{1}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%
+                                {\normalfont\large\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsection}{2}{0mm}%
+                                {-1explus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%
+                                {\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {1ex plus .2ex}%
+                                {\normalfont\small\bfseries}}
+\makeatother
+\setcounter{secnumdepth}{0} % 不显示章节编号
+\setlength{\parindent}{0pt} % 无段首缩进
+% \setlength{\parskip}{0pt plus 0.5ex} % 段落间距
+\setlength{\parskip}{0pt} % 段落间距
+% -----------------------------------------------------------------------
+
+\begin{document}
+
+\raggedright
+% \footnotesize % 使用更小的字体以容纳更多内容
+\footnotesize
+
+% \begin{center}
+%      \Large{\textcolor{blue}{量子力学 Cheat Sheet}} \\
+% \end{center}
+\begin{multicols}{4} % 设置为四栏
+\setlength{\premulticols}{1pt}
+\setlength{\postmulticols}{1pt}
+\setlength{\multicolsep}{1pt}
+\setlength{\columnsep}{2pt}
+
+\setlength{\abovedisplayskip}{0pt}
+\setlength{\belowdisplayskip}{0pt}
+\setlength{\abovedisplayshortskip}{6pt}
+\setlength{\belowdisplayshortskip}{6pt}
+
+% 同时调整段落和行间距
+\setlength{\parskip}{0pt}
+\setlength{\lineskip}{0pt}
+\setlength{\lineskiplimit}{0pt} 
+
+
+% -----------------------------------------------------------------------
+\colorbox{yellow}{1. 概念和定义}
+% -----------------------------------------------------------------------
+
+\textcolor{blue}{约化普朗克常量} $\hbar=\frac{h}{2\pi}=1.055\times10^{-34}J\cdot s$
+
+\textcolor{blue}{量子态} 用波函数描写的由组量子数所确定的量子系统的状态,而量子数是表征微观粒子运动状态和性质的一些特定数值。
+
+\textcolor{blue}{表象} 量子力学中态和力学量的具体表示方式。
+
+\textcolor{blue}{定态} 当系统处于具有 $\Psi(\vec{r},t)=\psi(\vec{r})e^{-iEt/\hbar}$ 形式的波函数描写的状态时,根据德布罗意关系可知系统的能量 $E'=\hbar\omega=E$ 为确定值,称这种状态为定态。
+
+\textcolor{blue}{旋量} 电子自旋角动量与坐标和动量无关,是电子内部状态表征,描写电子状态的第四个变量。三维空间中的电子可以用波函数 $\Psi=\Psi(x,y,z,s,t)$ 描述。由于 $s_z$ 只能取 $\pm\frac{\hbar}{2}$, 故可以记 $\Psi= (\Psi(x,y,z,+\frac{\hbar}{2},t),\Psi(x,y,z,-\frac{\hbar}{2},t))^{T}$ 称此向量为旋量。
+
+\textcolor{blue}{简并波函数的关系} 如果 $\psi_{1},\psi_{2}$ 是定态薛定谔方程的属于同一个能量本征值的解,则 $\psi_{1}^{\prime}\psi_{2}-\psi_{2}^{\prime}\psi_{1}=C$ 为常数。(若 $C=0$, 则说明 $\psi_1, \psi_2$ 线性相关, 二者是同一个解)。
+
+\textcolor{blue}{不简并定理} 如果粒子在无奇点规则势场 $V(\vec{r})$ 中运动(对于常见不规则势阱如一维无限深势阱,这个定理仍然成立)。但对于一维氢原子来说,除了基态外的定态虽然是束缚态,但却都是二重简并的。
+
+\textcolor{blue}{量子态叠加原理}: 若 $\Psi_{1},\Psi_{2},\cdot\cdot\cdot,\Psi_{n}$ 是可能的状态,则 $\Psi=\sum_{i=1}^{n}c_{i}\Psi_{i}, c_{1},c_{2},\cdot\cdot\cdot,c_{n}\in\mathbb{C}, \sum_{i}|c_i|^{2}=1$ 也是体系的可能状态。当体系处于 $\Psi$ 状态时,说明体系有 $|c_{i}|^{2}$ 的概率处于状态 $\Psi_i$。
+
+\textcolor{blue}{束缚态} 指粒子局限在有限的空间中,在无穷远处出现概率等于零的状态。
+
+\textcolor{blue}{非束缚态} 也称为散射态或游离态,指粒子可以出现在无穷远处的状态。
+
+\textcolor{blue}{宇称} 宇称算符 $\hat{P}\Psi(\vec{r})=\Psi(-\vec{r})$ 的本征值称为宇称。宇称是态的重要的量子力学性质,在经典力学中没有对应物,具有纯量子力学特性。
+
+\textcolor{blue}{简并} 如果对一个给定的本征值只有一个线性独立的波函数存在,则称该本征值是非简并的,否则称它是简并的,线性独立的波函数个数称为简并度。
+
+\textcolor{blue}{纠缠态} 两个粒子组成的复合体系中不能表示为每个粒子的量子态的乘积的量子态。
+
+\textcolor{blue}{自旋单态} 两电子自旋相互反平行的不简并的态 $\chi_{A}=\chi_{00}=\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)$。
+
+\textcolor{blue}{自旋三重态} 两电子自旋相互平行的三重简并的态 $\chi_{S}^{(1,2,3)}=\chi_{1,0/\pm1}$。
+$\chi_{S}^{(1)}=\chi_{11}=|\uparrow\uparrow\rangle$
+$\chi_{S}^{(2)}=\chi_{1,-1}=|\downarrow\downarrow\rangle$
+$\chi_{S}^{(3)}=\chi_{10}=\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle)$
+
+\textcolor{blue}{隧穿效应} 粒子在能量小于势垒高度时仍有一定概率贯穿势垒。
+
+\textcolor{blue}{德布罗意假设} 实物粒子也有波粒二象性,波长和动量成反比,频率和能量成正比。
+
+\textcolor{blue}{守恒量} 在体系的任意状态上的平均值和取值概率分布都不随时间改变的力学量称为体系的守恒量。对于不显含时间的算符F,在F与H对易时,F在任何态下不随时间推移而改变,且F的概率分布也不随时间推移而改变,即F是守恒量。
+
+\textcolor{blue}{波函数的平面波分解} 任何一个波函数 $\Psi(\vec{r},t)$ 都可以看作是各种不同动量的平面波 $\Psi_{\vec{p}}(\vec{r})$ 的叠加,即
+$\Psi(\vec{r},t)=\int_{\infty}c(\vec{p},t)\Psi_{\vec{p}}(\vec{r})d^{3}\vec{p}$
+$=\frac{1}{(2\pi\hbar)^{3/2}}\int_{\infty}c(\vec{p},t)e^{i\vec{p}\cdot\vec{r}/\hbar}d^{3}\vec{p}$
+$c(\vec{p},t)=\frac{1}{(2\pi\hbar)^{3/2}}\int_{\infty}\Psi(\vec{r},t)e^{-i\vec{p}\cdot\vec{r}/\hbar}d^{3}\vec{r}$
+
+\textcolor{blue}{函数系的完备性} 对于一个函数系,若任何一个满足适当边界条件和连续性要求的波函数都可以用这个函数系做展开,则称这个函数系是完备的。
+
+\textcolor{blue}{力学量完全集}: 相互之间两两对易的、能够对一个量子体系全同粒子进行彻底(不出现简并)的分类标记的最数目的力学量算符称为力学量完全集。\\
+比如$(x,y,z),(p_x,p_y,p_z),(H,L_z,L^2)$。
+
+\textcolor{blue}{简单/正常塞曼效应} 由于电子具有量子化的自旋磁矩,因此在磁场作用下能级发生分裂,使得原子的光谱线分裂为奇数条。
+
+\textcolor{blue}{复杂/反常塞曼效应} 如果外磁场很弱,则电子的自旋-轨道相互作用不能忽略,光谱线将分裂为偶数条。
+
+\textcolor{blue}{电子自旋} 每个电子具有自旋角动量,它在空间任何方向上的投影只能取两个数值 $S_{z}=\pm\frac{\hbar}{2}$。
+
+\textcolor{blue}{电子的磁矩} 自旋磁矩 $\vec{\mu}=-\frac{e}{m}\vec{S}$, 它在空间任意方向上的投影只能取 $\mu_{Sz}=\pm\frac{e\hbar}{2m}=\pm\mu_{B}$ 其中 $\mu_{B}$ 为玻尔磁子。电子轨道运动对应的轨道角动量会产生轨道磁矩 $\vec{\mu}_{L}=-\frac{e}{2m_{e}}\vec{L}$。总磁矩为$\vec{M}=-\frac{e}{2m_e}(\vec{L}+2\vec{S})$
+
+\textcolor{blue}{电子的回转磁比率和旋磁比} $\frac{\mu_{Sz}}{S_z}=-\frac{e}{m}$, $-2\frac{\mu_{B}}{\hbar}$ 为电子自旋的回转磁比率, $g_{S}=-2$ 为自旋旋磁比, 则 $\vec{\mu}_{S}=g_{S}\frac{\mu_B}{\hbar}\vec{S}$。$g_{l}=-1$ 为轨道旋磁比, 则 $\vec{\mu}_{l}=g_{l}\frac{\mu_{B}}{\hbar}\vec{L}$。
+
+\textcolor{blue}{电子磁矩与外磁场的相互作用能} $W = (+) \vec{\mu} \cdot \vec{B}$。$\vec{B}=B_{0}\vec{e}_{z}$ 时 $W=\frac{\mu_{B}B_{0}}{\hbar}(L_{z}+2S_{z})$。
+
+\textcolor{blue}{共同本征函数定理} 如果两个算符有一组共同的本征函数(对应本征值不必相同),且它们形成完全系,则两个算符对易。而如果两个算符相对易,则它们有共同的本征函数,而且本征函数形成完全系。
+
+\textcolor{blue}{若$\hat{A}\phi=\lambda\phi$,则$f(\hat{A})\phi=f(\lambda)\phi$} 可以用泰勒展开$f(\hat{A})$，在利用算符的线性性证明
+
+% -----------------------------------------------------------------------
+\colorbox{yellow}{2. 定理和公式}
+% -----------------------------------------------------------------------
+
+\textcolor{red}{量子力学的基本假定}
+
+\textcolor{blue}{波函数假设:} 微观体系的运动状态被一个属于希尔伯特空间的波函数完全描述,从这个波函数可以得出体系的所有性质。
+
+\textcolor{blue}{演化假设:} 薛定谔方程描述了非相对论实物粒子在势场中的状态随时间的变化,反映了微观粒子的运动规律。
+
+\textcolor{blue}{算符假设:} 量子力学中表示力学量的算符都是线性厄米算符,它们的本征函数组成完全系。
+
+\textcolor{blue}{量子测量假设:} 当体系处于 $\psi(x)$ 描述的状态时,测量力学量 F 所得的数值必定是 F 的本征值之一 $\lambda_n$, 且测得 $\lambda_n$ 的概率是 $|\langle n|\psi\rangle|^{2}$。
+
+\textcolor{blue}{全同性原理:} 在全同粒子所组成的体系中,两全同粒子相互调换不改变体系的状态。
+
+\textcolor{red}{算符和性质}
+
+\textcolor{blue}{概率流密度} $\vec{J}:=\frac{i\hbar}{2\mu}(\Psi\nabla\Psi^{*}-\Psi^{*}\nabla\Psi)$。$m\vec{J}(\vec{r},t)$ 为质量流密度, $q\vec{J}(\vec{r},t)$ 为电流密度。
+\textcolor{blue}{概率守恒} (微分形式) $\frac{\partial w}{\partial t}+\nabla\cdot\vec{J}=0$ (其中 $w=|\Psi|^2$); (积分形式) $\frac{dW_{V}}{dt}=-\oint_{S}\vec{J}\cdot d\vec{S}$。$W_V$ 表示在体积V内发现粒子的总概率, $\oint_{S}\vec{J}\cdot d\vec{S}$ 表示穿过体积V的外表面积S的总通量。
+
+\textcolor{blue}{算符转置的性质} $\tilde{A}$ 称为F的转置算符, 若 $\forall u,v,\langle u|\tilde{F}|v\rangle=\langle v^{*}|F|u^{*}\rangle$。$\tilde{AB}=\tilde{B}\tilde{A}$。
+
+\textcolor{blue}{算符的厄米共轭} $F^{+}$ 称为F的厄米共轭算符, 若 $\forall u,v, \langle u|F^{+}|v\rangle=\langle v|F|u\rangle^{*}$。
+
+\textcolor{blue}{厄米共轭的性质}:
+\begin{itemize}
+    \item $c^{+}=c^*$
+    \item $(F^{+})^{+}=F$
+    \item $(AB)^{+}=B^{+}A^{+}$
+\end{itemize}
+
+\textcolor{blue}{幺正算符} 满足 $\hat{A}^{+}=\hat{A}^{-1}$ 的算符称为幺正算符。
+
+\textcolor{blue}{厄米算符} 满足 $\hat{A}^{+}=\hat{A}$ 的算符称为厄米算符。\\
+\textcolor{blue}{厄米算符的性质}:
+\begin{itemize}
+    \item 厄米算符之和仍然是厄米算符;
+    \item 厄米算符之积不是厄米算符,除非二者对易。
+    \item 表示力学量的算符都是厄米算符。
+    \item 厄米算符的本征值是实数。
+    \item 表达力学量的厄米算符的本征函数系是完备的。
+    \item 厄米算符属于不同本征值的本征函数相互正交: $\langle m|n\rangle = \delta_{mn}$ (分立谱) 或 $\langle\lambda|\mu\rangle=\delta(\lambda-\mu)$ (连续谱)。(若简并则先正交归一化)
+\end{itemize}
+
+\textcolor{blue}{坐标算符} 坐标表象下为 $\hat{x}=x$, 动量表象下为 $\hat{x}=i\hbar\frac{d}{dp}$。
+
+\textcolor{blue}{动量算符} 坐标表象下为 $\hat{p}=-i\hbar\frac{d}{dx}$, 动量表象下为 $\hat{p}=p$，本征函数为$\psi_{\vec{p}}(\vec{r})=\frac{1}{(2\pi\hbar)^{3/2}}exp(\frac{i}{\hbar}\vec{p}\cdot\vec{r})$。
+
+\textcolor{red}{角动量算符}
+
+$\hat{L}_{x}=yp_{z}-zp_{y}=-i\hbar(y\partial_{z}-z\partial_{y})$
+$=i\hbar(\sin\phi\partial_{\theta}+\cot\theta\cos\phi\partial_{\phi})$
+$\hat{L}_{y}=zp_{x}-xp_{z}=-i\hbar(z\partial_{x}-x\partial_{z})$
+$=-i\hbar(\sin\phi\partial_{\theta}-\cot\theta\sin\phi\partial_{\phi})$
+$\hat{L}_{z}=xp_{y}-yp_{x}=-i\hbar(x\partial_{y}-y\partial_{x})=-i\hbar\partial_{\phi}$\\
+( $\theta$ 为与z轴的夹角, $\phi$ 为xy平面上投影的方位角)\\
+$L_Z$的本征值为$m\hbar,m=0,\pm1,\pm2 ...$，本征函数为$\psi_m(\varphi)=\frac{1}{\sqrt{2\pi}}e^{im\varphi}$
+
+\textcolor{blue}{角动量平方算符}
+\[ \hat{L}^{2}=-\hbar^{2}\left(\frac{1}{\sin\theta}\partial_{\theta}(\sin\theta\partial_{\theta})+\frac{1}{sin^{2}\theta}\partial_{\phi\phi}\right) \]
+本征值为$l(l+1)\hbar^2$，本征函数为球谐函数$Y_{lm}$,\\
+$l=0,1,2 ...,m=-l,...,0,...,l+1,l$，$2l+1$度简并。
+
+\textcolor{blue}{自旋算符} 自旋角动量 $\vec{S}$ 用自旋算符 $\hat{\vec{S}}$ 描述。它满足角动量的对易关系 $\hat{\vec{S}}\times\hat{\vec{S}}=i\hbar\hat{\vec{S}}$。$\hat{S}_{x}, \hat{S}_{y}, \hat{S}_{z}$ 的本征值只能取 $\pm\frac{\hbar}{2}$, 因此自旋角动量平方算符的本征值 $S^{2}=S_{x}^{2}+S_{y}^{2}+S_{z}^{2}$ 只能取 $\frac{3}{4}\hbar^{2}$。$S^{2}=s(s+1)\hbar^{2}$, 得 $s=\frac{1}{2}$, 称其为自旋量子数。任何一个方向，自旋的均值为0，不确定度为$\frac{\hbar}{2}$，且该方向测准后自身不确定度为0，但不影响其他方向（仍等概出现正、反自旋）。
+
+\textcolor{blue}{泡利算符} 定义为 $\vec{S}=\frac{\hbar}{2}\hat{\vec{\sigma}}$, 于是它满足对易关系 $\hat{\vec{\sigma}}\times\hat{\vec{\sigma}}=2i\hat{\vec{\sigma}}$ 和反对易关系 $\hat{\sigma}_{\alpha}\hat{\sigma}_{\beta}+\hat{\sigma}_{\beta}\hat{\sigma}_{\alpha}=0$ ($\alpha \neq \beta$)。$\hat{\sigma}_i$ 的本征值只能为 $\pm1$。矩阵可以理解为各方向单位向量。
+$\hat{S}_{x}=\frac{\hbar}{2}\hat{\sigma}_{x}, \hat{S}_{y}=\frac{\hbar}{2}\hat{\sigma}_{y}, \hat{S}_{z}=\frac{\hbar}{2}\hat{\sigma}_{z}$
+\[ \hat{\sigma}_{x}=\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \hat{\sigma}_{y}=\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \hat{\sigma}_{z}=\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \]
+
+\textcolor{blue}{总角动量} 若体系有两个角动量 $\hat{\vec{J}}_{1}, \vec{J}_{2}$, 它们满足 $\hat{\vec{J}}_{1}\times\vec{J}_{1}=i\hbar\vec{J}_{1}$, $\hat{\vec{J}}_{2}\times\hat{\vec{J}}_{2}=i\hbar\hat{\vec{J}}_{2}, [\hat{J}_{1},\hat{J}_{2}]=0$。则二者的耦合称为体系的总角动量 $\hat{\vec{J}}=\hat{\vec{J}}_{1}+\hat{\vec{J}}_{2}$, 同样满足 $\hat{\vec{J}}\times\hat{J}=i\hbar\hat{J}$ 本征值为 $J^{2}=j(j+1)\hbar^{2}$, $J_z=m\hbar$, 其中 $j$ 的取值为 $|j_1-j_2|, |j_1-j_2|+1, \dots, j_1+j_2$, $m=m_{1}+m_{2}$。$l>0$，$j=l\pm\frac{1}{2}$；$l=0$，$j=\frac{1}{2}$。
+
+% -----------------------------------------------------------------------
+\textcolor{red}{升降算符 (谐振子)}
+% -----------------------------------------------------------------------
+
+\textcolor{blue}{无量纲化}
+\begin{itemize}
+    \item $x' = \alpha x$, \quad $p' = \frac{1}{\sqrt{m\omega\hbar}} p, \alpha \equiv \sqrt{\frac{m\omega}{\hbar}}$
+    \item $H = \frac{p^2}{2m} + \frac{1}{2} m \omega^2 x^2=\frac{\hbar\omega}{2} (p'^2 + x'^2)$
+\end{itemize}
+
+\textcolor{blue}{升降算符}
+\[a = \frac{1}{\sqrt{2}}(x'+ip'),a^\dagger = \frac{1}{\sqrt{2}}(x'-ip') \]
+\begin{itemize}
+    \item \textcolor{blue}{粒子数算符}: $N = a^\dagger a$
+    \item \textcolor{blue}{哈密顿量}: $H = \hbar\omega(a^\dagger a + \frac{1}{2}) = \hbar\omega (N + \frac{1}{2})$
+    \item \textcolor{blue}{对易关系}: $[x', p'] = i, [a, a^\dagger] = 1$
+\end{itemize}
+
+\textcolor{blue}{本征态与能量}
+\begin{itemize}
+    \item \textcolor{blue}{算符作用}:
+    $ a |n\rangle = \sqrt{n} |n-1\rangle$,$a^\dagger |n\rangle= \sqrt{n+1} |n+1\rangle$,$a |0\rangle = 0$
+    \item \textcolor{blue}{构造激发态}:
+    $|n\rangle = \frac{1}{\sqrt{n!}} (a^\dagger)^n |0\rangle$
+    \item \textcolor{blue}{能量本征值}: 
+    $E_n = (n + \frac{1}{2}) \hbar\omega$, $n=0, 1, 2, \dots$
+    \item \textcolor{blue}{基态波函数} (坐标表象):
+    $| 0\rangle =\frac{\sqrt{ \alpha }}{\pi^{1 /4}}e^{ -\frac{\alpha^{2}x^{2}}{2} }$
+    \item \textcolor{blue}{激发态波函数} (坐标表象):
+    $\psi _{n}(x) =\frac{1}{\sqrt{ n! }}\frac{\sqrt{ \alpha }}{\pi^{1 /4}}\frac{1}{\sqrt{2^n}}\left( \alpha x-\frac{1}{\alpha}\frac{d}{dx} \right)^{n}e^{ -\frac{\alpha^{2}x^{2}}{2} }$
+\end{itemize}
+
+% -----------------------------------------------------------------------
+\textcolor{red}{相干态}
+% -----------------------------------------------------------------------
+\begin{itemize}
+    \item \textcolor{blue}{定义} (位移算符): 
+    $|\beta\rangle = \hat{D}(\beta) |0\rangle = e^{\beta a^\dagger - \beta^* a} |0\rangle$,$|0\rangle$ 是基态。
+    \item \textcolor{blue}{波函数} (一种表示, 最小不确定度波包):$ \psi_{0}(x-x_{0})=\frac{\sqrt{ \alpha }}{\pi^{1/4}}e^{ -\frac{\alpha^{2}(x-x_{0})^{2}}{2} } $
+\end{itemize}
+
+
+\textcolor{red}{对易关系}
+
+\textcolor{blue}{对易关系的运算规则}:
+\begin{itemize}
+    \item $[\hat{A}, \hat{B}] = -[\hat{B}, \hat{A}]$
+    \item $[\hat{A},\hat{B}+\hat{C}]=[\hat{A},\hat{B}]+[\hat{A},\hat{C}]$
+    \item $[\hat{A},\hat{B}\hat{C}]=\hat{B}[\hat{A},\hat{C}]+[\hat{A},\hat{B}]\hat{C}$
+    \item $[\hat{A}\hat{B},\hat{C}]=\hat{A}[\hat{B},\hat{C}]+[\hat{A},\hat{C}]\hat{B}$
+    \item $[\hat{A},[\hat{B},\hat{C}]]+[\hat{B},[\hat{C},\hat{A}]]+[\hat{C},[\hat{A},\hat{B}]]=0$
+\end{itemize}
+\textcolor{blue}{常用的对易关系}:
+\begin{itemize}
+    \item $[x_{\alpha},x_{\beta}]=0$，$[p_{\alpha},p_{\beta}]=0$
+    \item $[x_{\alpha},p_{\beta}]=i\hbar\delta_{\alpha\beta}$
+    \item $[L_{\alpha},x_{\beta}]=i\hbar x_{\gamma}\epsilon_{\alpha\beta\gamma}$，$[L_{\alpha},x_{\alpha}]=0$
+    \item $[L_{\alpha},p_{\beta}]=i\hbar p_{\gamma}\epsilon_{\alpha\beta\gamma}$，$[L_{\alpha},p_{\alpha}]=0$
+    \item $[L_{\alpha}, L_{\beta}] = i\hbar L_{\gamma}\epsilon_{\alpha\beta\gamma}$ (即 $[L_{x},L_{y}]=i\hbar L_{z}$, 或 $\hat{L}\times\hat{L}=i\hbar\hat{L}$)(自旋角动量$\hat{S}$类似)
+    \item $[L^{2},L_{\alpha}]=0$(自旋角动量$\hat{S}$类似)
+    \item $[L_{\alpha},p^{2}]=0, [L^{2},p^{2}]=0$
+    \item $[L_{\alpha},r^{2}]=0, [L^{2},r^{2}]=0$
+    \item $[L_{\alpha},U(r)]=0, [L^{2},U(r)]=0$ (中心力场势)
+    \item $[L^{2},x_{\alpha}]\ne0, [L^{2},p_{\alpha}]\ne0, [p^{2},x^{2}]\ne0$
+    \item $[P,x^{2}]=0, [P,p^{2}]=0$ (一维空间反演算符)
+\end{itemize}
+\textcolor{blue}{总角动量的对易性质} (认为 $[\hat{J}_{1},\hat{J}_{2}]=0$ 时):
+\begin{itemize}
+    \item $[\hat{J}^{2},\hat{J}_z]=0$
+    \item $[\hat{J}^{2},\hat{J}_{1}^{2}]=0, [\hat{J}^{2},\hat{J}_{2}^{2}]=0$
+    \item $[\hat{J}_{z},\hat{J}_{1}^{2}]=0, [\hat{J}_{z},\hat{J}_{2}^{2}]=0$
+    \item $[\hat{J}^{2},\hat{J}_{1z}]\ne0, [\hat{J}^{2},\hat{J}_{2z}]\ne0$ 
+\end{itemize}
+
+\textcolor{red}{方程和定理}
+
+\textcolor{blue}{德布罗意关系} $E=h\nu=\hbar\omega, \vec{p}=\frac{h}{\lambda}\vec{n}=\hbar\vec{k}$
+
+\textcolor{blue}{薛定谔方程} (N粒子体系)
+$i\hbar\frac{\partial\Psi}{\partial t}=\sum_{i=1}^{N}(-\frac{\hbar^{2}}{2m_{i}}\nabla_{i}^{2}\Psi+U_{i}(\vec{r}_{i})\Psi)+V(\vec{r}_{1},\vec{r}_{2},\cdot\cdot\cdot,\vec{r}_{N})\Psi$
+(单粒子) $i\hbar\frac{\partial\Psi}{\partial t}=-\frac{\hbar^{2}}{2m}\nabla^{2}\Psi+U(\vec{r})\Psi$
+
+\textcolor{blue}{定态薛定谔方程} $-\frac{\hbar^{2}}{2m}\nabla^{2}\psi+U(\vec{r})\psi=E\psi$
+
+\textcolor{blue}{不确定原理} 若对于算符 $\hat{F}, \hat{G}$ 有 $[\hat{F},\hat{G}]=i\hat{k}\ne0$, 则 $\overline{\Delta\hat{F}^{2}}\cdot\overline{\Delta\hat{G}^{2}}\ge\frac{\overline{k}^{2}}{4}$。
+$\Delta A:=(\overline{A^{2}}-\overline{A}^{2})^{1/2} \implies \Delta F\cdot\Delta G\ge\frac{1}{2}|\overline{k}|$。
+$\Delta E\Delta t\ge\frac{\hbar}{2},\Delta x\Delta p_x\geq\frac{\hbar}{2}$。
+\\构造$\int|(\xi\Delta F-i\Delta G)\varphi|^2dV\geq0$，二次判别式证明
+
+\textcolor{blue}{力学量期望值随时间的变化} $\frac{d\overline{F}}{dt}=\overline{\frac{\partial F}{\partial t}}+\frac{1}{i\hbar}\overline{[\hat{F},\hat{H}]}$
+
+\textcolor{blue}{时间演化算符} $U=exp(-\frac{i}{\hbar}\hat{H}t)$，$\varphi(r,t)=U\varphi(r,0)$。
+
+\textcolor{blue}{不对易守恒量蕴含简并} 如果体系具有两个相互不对易的守恒量, 那么体系的能级一般是简并的: 设 $[\hat{F},\hat{H}]=0, [\hat{G},\hat{H}]=0, [\hat{F},\hat{G}]\ne0$。若有 $\hat{H}\Psi=E\Psi, \hat{F}\Psi=\lambda\Psi$, 则 $\hat{H}(\hat{G}\Psi)=\hat{G}\hat{H}\Psi=E(\hat{G}\Psi)$。于是 $\hat{G}\Psi$ 也是 $\hat{H}$ 的具有能量E的一个本征态。而 $[\hat{F},\hat{G}]\ne0$, 因此一般来说 $\hat{F}(\hat{G}\Psi)\ne\hat{G}(\hat{F}\Psi)=\lambda(\hat{G}\Psi)$, 即 $\hat{G}\Psi$ 不是F的本征态, 于是至少存在 $\Psi$ 和 $\hat{G}\Psi$ 两个具有能量E的不同的态, 即能级存在简并。
+(特殊情况: 如果 $\hat{F}, \hat{G}$ 的共同本征态 $\Psi_{0}$ 使得 $[\hat{F},\hat{G}]\Psi_{0}=0$ 则 $\hat{G}\Psi_{0}$ 和 $\Psi_{0}$ 是同一态, 相应的能级可以不存在简并。)
+
+\textcolor{blue}{表象变换} 已有A表象波函数$\psi(a,t)$，希望得到B表象波函数$\psi(b,t)$，先计算B在A表象下的本征函数$\varphi_b(a,t)$，与A表象波函数做内积即可$\psi(b,t)=\int \varphi_b^*(a,t)\psi(a,t)da=<\varphi_b(a,t)|\psi(a,t)>$
+
+\textcolor{blue}{算符的矩阵表示} 在某表象（u）下，算符F的矩阵表示为$F_{mn}=\int u_m^*(x)\hat{F}u_n^*(x)dx=(u_m,\hat{F}u_n)$,$F_{mn}$为厄米矩阵（共轭转置不变）。力学量Q在自身表象下的算符矩阵为厄米对角阵，对角元为其本征值。
+
+\textcolor{blue}{球谐函数}\\
+$Y_{lm}(\theta,\phi)=(-1)^{m}N_{lm}P_{l}^{m}(\cos\theta)e^{im\phi}, m=0,...,l$
+$Y_{lm}(\theta,\phi)=(-1)^{m}Y_{l,-m}^{*}(\theta,\phi), m=-1,-2,\cdot\cdot\cdot,-l$
+球谐函数有确定的宇称 $(-1)^{l}$。
+
+% -----------------------------------------------------------------------
+\colorbox{yellow}{3. 模型}
+% -----------------------------------------------------------------------
+
+\textcolor{red}{自由粒子模型 \textnormal{$V(\vec{r}) = 0$}}
+\[ \psi_{\vec{p}}(\vec{r})=\frac{1}{(2\pi\hbar)^{3/2}}exp(i(\vec{p}\cdot\vec{r})/\hbar), E=p^{2}/2m \]\\
+自由粒子的动量本征态一定是能量本征态（色散关系），但能量本征态不一定是动量本征态（方向简并）
+
+\textcolor{red}{三维无限深势阱 (矩形)}
+$\psi_{n,m,l}(x,y,z)=\sqrt{\frac{8}{abc}}\sin(\frac{n\pi}{a}x)sin(\frac{m\pi}{b}y)sin(\frac{l\pi}{c}z)$
+\[E_{n,m,l}=\frac{\hbar^{2}}{2\mu}(k_{x}^{2}+k_{y}^{2}+k_{z}^{2})=\frac{\hbar^{2}}{2\mu}[(\frac{n\pi}{a})^{2}+(\frac{m\pi}{b})^{2}+(\frac{l\pi}{c})^{2}]\]
+
+\textcolor{red}{一维无限深势阱模型 \textnormal{\tiny $V(x)=+\infty\cdot(1-I_{0<x<a})$}}
+\[ \psi_{n}=\sqrt{\frac{2}{a}}\sin(\frac{n\pi x}{a})I_{0<x<a},E_{n}=\frac{\pi^{2}\hbar^{2}n^{2}}{2ma^{2}}, n\in\mathbb{N}_{+}\]
+
+\textcolor{red}{有限深势阱模型 \textnormal{$V(x)=V_{0}\cdot(1-I_{|x|<a/2})$}}
+$0<E<V_{0}$ 时对应束缚态, $\psi(\infty)=0$。
+$k = \frac{\sqrt{2mE}}{\hbar}, \beta=\frac{\sqrt{2m(V_{0}-E)}}{\hbar}$。
+$\psi=\begin{cases}Ce^{\beta x}&x<-a/2\\ A\sin(kx+\theta)&|x|<a/2\\ De^{-\beta x}&x>a/2\end{cases}$
+在 $\pm a/2$ 处 $\psi, \psi^{\prime}$ 都连续。设 $\xi=\frac{ka}{2}, \eta=\frac{\beta a}{2}$。
+$\xi^{2}+\eta^{2}=\frac{ma^{2}V_{0}}{2\hbar^{2}}, E=\frac{2\hbar^{2}\xi^{2}}{ma^{2}}$。\\
+\textcolor{blue}{偶宇称解}: $\xi\tan\xi=\eta$
+$\psi_{e}=\begin{cases}Pe^{\eta+\frac{2\eta x}{a}}\sin\xi,&x<-a/2\\ P\cos\frac{2\xi x}{a},&|x|<a/2\\ Pe^{\eta-\frac{2\eta x}{a}}\sin\xi,&x>a/2\\ \end{cases}$\\
+\textcolor{blue}{奇宇称解}: $\xi\cot\xi=-\eta$
+$\psi_{o}=\begin{cases}-Pe^{\eta+\frac{2\eta x}{a}}\sin\xi,&x<-a/2\\ P\sin\frac{2\xi x}{a},&|x|<a/2\\ Pe^{\eta-\frac{2\eta x}{a}}\sin\xi,&x>a/2\end{cases}$
+(其中 $P$ 为归一化常数)。
+当 $\frac{ma^{2}V_{0}}{2\hbar^{2}} < (\frac{\pi}{2})^2$ 时将只有一个具有偶宇称的解。随着 $\frac{ma^{2}V_{0}}{2\hbar^{2}}$ 的增大,将依次产生奇宇称和偶宇称的解。解的个数为$n=1+[\frac{a}{\bar{b}\pi}\sqrt{2\mu V_0}]$。
+
+\textcolor{red}{方势垒 (隧穿) \textnormal{$V(x)=V_{0}I_{0<x<a}, E<V_{0}$}}
+$k=\frac{\sqrt{2mE}}{\hbar}, \kappa=\frac{\sqrt{2m(V_{0}-E)}}{\hbar}$
+$\psi(x)=\begin{cases}\phi_{1}(x)=e^{ikx}+Re^{-ikx},& x<0\\ \phi_{2}(x)=Ae^{\kappa x}+Be^{-\kappa x},& 0<x<a\\ \phi_{3}(x)=Se^{ikx},& x>a\end{cases}$\\
+入射概率流 $j_{i}=\frac{\hbar k}{m}|R|^{2}$, 透射概率流 $j_{t}=\frac{\hbar k}{m}|S|^{2}$\\
+\textcolor{blue}{透射系数T与反射系数R} \[T = |S|^{2}=\frac{4k^{2}\kappa^{2}}{(k^{2}+\kappa^{2})^{2}\sinh^{2}\kappa a+4k^{2}\kappa^{2}}\]
+\[R = |R|^{2}=\frac{(k^{2}+\kappa^{2})^{2}\sinh^{2}\kappa a}{(k^{2}+\kappa^{2})^{2}\sinh^{2}\kappa a+4k^{2}\kappa^{2}}=1-T\]
+当 $\kappa a \gg 1$ 时, $T \approx \frac{16k^2\kappa^2}{(k^2+\kappa^2)^2}e^{-2\kappa a}$
+
+\textcolor{red}{方势垒 (共振隧穿) \textnormal{$V(x)=V_{0}I_{0<x<a}, E > V_{0}$}}
+$k = \frac{\sqrt{2mE}}{\hbar}, k^{\prime} = \frac{\sqrt{2m(E-V_{0})}}{\hbar}$。
+$\kappa \to ik^{\prime}$, $sinh(\kappa a) \to i\sin(k^{\prime}a)$。\\
+\textcolor{blue}{透射概率} 
+\[T = [1+\frac{1}{4}(\frac{k}{k^{\prime}}-\frac{k^{\prime}}{k})^{2}\sin^{2}(k^{\prime}a)]^{-1}\]
+当 $k^{\prime}a=n\pi, n\in\mathbb{N}_{+}$ 时 $T=1$ 称为共振隧穿。
+
+\textcolor{red}{方势阱 (散射) \textnormal{$V(x)=-V_{0}I_{0<x<a}, E>0$}}
+$k = \frac{\sqrt{2mE}}{\hbar}, k^{\prime}=\sqrt{2m(E+V_{0})}/\hbar > k$\\
+\textcolor{blue}{透射概率} \[T = [1+\frac{1}{4}(\frac{k}{k^{\prime}}-\frac{k^{\prime}}{k})^{2}\sin^{2}(k^{\prime}a)]^{-1}\]
+\[= [1+\frac{sin^{2}k^{\prime}a}{4\frac{E}{V_{0}}(1+\frac{E}{V_{0}})}]^{-1}\]
+
+\textcolor{red}{定轴转动模型 \textnormal{$H=\frac{L_{z}^{2}}{2I}$}}
+\[ |m\rangle=\frac{1}{\sqrt{2\pi}}e^{im\varphi}, E_{m}=\frac{m^{2}\hbar^{2}}{2I}, m\in\mathbb{Z} \]
+简并度 $f_{m}=2-\delta_{m0}$。
+
+\textcolor{red}{定点转动模型 \textnormal{$H=\frac{L^{2}}{2I}$}}
+\[ |lm\rangle=Y_{lm}(\theta,\phi), E_{l}=\frac{l(l+1)\hbar^{2}}{2I}, l\in\mathbb{N} \]
+$L^{2}=l(l+1)\hbar^{2}, L_{z}=m\hbar, m\in\{-l,\cdot\cdot\cdot,l\}$
+简并度 $f_l = 2l+1$。
+
+\textcolor{red}{线性谐振子模型 \textnormal{$V=\frac{1}{2}m\omega^{2}x^{2}$}}
+\[ \Psi_{n}=(\frac{\alpha}{\sqrt{\pi}2^{n}n!})^{1/2}H_{n}(\alpha x)e^{-\frac{1}{2}\alpha^{2}x^{2}}, \alpha=\sqrt{\frac{m\omega}{\hbar}} \]
+\[ E_{n}=(n+\frac{1}{2})\hbar\omega, n\in\mathbb{N} \]
+$H_{n}(\xi)=(-1)^{n}e^{\xi^{2}}\frac{d^{n}}{d\xi^{n}}e^{-\xi^{2}}$ 为厄米多项式。
+$\Psi_{n}(-x)=(-1)^{n}\Psi_{n}(x)$ (宇称)
+$x\Psi_{n}=\frac{1}{\alpha}(\sqrt{\frac{n+1}{2}}\Psi_{n+1}+\sqrt{\frac{n}{2}}\Psi_{n-1})$
+$\frac{d}{dx}\Psi_{n}=\alpha(\sqrt{\frac{n}{2}}\Psi_{n-1}-\sqrt{\frac{n+1}{2}}\Psi_{n+1})$
+$\langle n|x|k\rangle=\sqrt{\frac{\hbar}{m\omega}}(\sqrt{\frac{k+1}{2}}\delta_{n,k+1}+\sqrt{\frac{k}{2}}\delta_{n,k-1})$
+
+\textcolor{red}{中心力场中的粒子 \textnormal{$V(\vec{r})=V(r)$}}
+$|nlm\rangle=R_{nl}(r)Y_{lm}(\theta,\varphi), L^{2}=l(l+1)\hbar^{2}, L_{z}=m\hbar$
+$\chi_{l}(r):=rR_{l}(r), r\ge0$ 有径向方程:
+\[ -\frac{\hbar^2}{2\mu}\chi_{l}^{\prime\prime}(r)+[\frac{\hbar^{2}l(l+1)}{2\mu r^{2}} + V(r) - E]\chi_{l}(r)=0 \]
+
+\textcolor{red}{库仑场模型 (类氢原子)}
+
+$V(r)=-\frac{Ze_{s}^{2}}{r}$ (这里 $e_{s}=e(4\pi\epsilon_0)^{-1/2}$)
+\textcolor{blue}{能量本征值} (束缚态 $E<0$):
+\[ E_{n}=-\frac{m_{e}Z^{2}e_{s}^{4}}{2\hbar^{2}n^{2}} \]
+$n=1,2,\dots$ (主量子数)
+$l=0,1,\dots,n-1$ (角量子数)
+$m=-l,\dots,+l$ (磁量子数)
+能量 $E_n$ 是 $n^2$ 重简并的 (不计自旋)。
+
+\textcolor{red}{氢原子模型$V(r)=-e^{2}/r$}
+
+对于系统, 质心坐标 $(m_{1}+m_{2})\vec{R}=m_{1}\vec{r}_{1}+m_{2}\vec{r}_{2}$ ，相对坐标 $\vec{r}=\vec{r}_{1}-\vec{r}_{2}$。$m=m_{1}+m_{2}$ (总质量), $\mu=\frac{m_{1}m_{2}}{m_{1}+m_{2}}$ (约化质量)。
+\[i\hbar\frac{\partial\Psi}{\partial t}=-(\frac{\hbar^{2}}{2m}\nabla_{R}^{2}+\frac{\hbar^{2}}{2\mu}\nabla_{\vec{r}}^{2}+U(\vec{r}))\Psi\]
+
+分离变量:$\Psi(\vec{r}, \vec{R}, t) = \phi(\vec{R})\psi(\vec{r})e^{-iEt/\hbar}$,
+$E = E_R + E_1$
+\[-\frac{\hbar^{2}}{2m}\nabla_{R}^{2}\phi=E_{R}\phi (\text{质心自由运动})\]
+\[-\frac{\hbar^{2}}{2\mu}\nabla_{\vec{r}}^{2}\psi+U\psi=E_{1}\psi (\text{内部相对运动})\]
+$\psi(\vec{r})$ 的解 $\psi_{nlm}=R_{nl}(r)Y_{lm}(\theta,\varphi)$
+$E_{1,n}=-\frac{\mu e_{s}^{4}}{2\hbar^{2}n^{2}}=-\frac{e_{s}^{2}}{2a}\frac{1}{n^{2}}=-13.6\frac{1}{n^2}eV$\\
+$a=\frac{\hbar^{2}}{\mu e_{s}^{2}}=0.528\times10^{-10}m$ (玻尔半径)
+$n\in\mathbb{N}_{+}, l\in\{0,\cdot\cdot\cdot,n-1\}, m\in\{-l,\cdot\cdot\cdot,l\}$
+
+$E_n$简并度（记自旋）：$2n^2$，$\vec{L}$简并度：$2l+1$
+
+在$dr$球壳内的概率为$|R_{nl}(r)|^2r^2dr$，在$d\Omega$方向角内的概率为$|Y_{lm}(\theta,\varphi)|^2d\Omega$。
+
+% -----------------------------------------------------------------------
+\colorbox{yellow}{4. 附录}
+% -----------------------------------------------------------------------
+
+\textcolor{red}{常用结论}
+\[\nabla^{2}=\frac{1}{r^{2}}[\partial_{r}(r^{2}\partial_{r})+\frac{1}{\sin\theta}\partial_{\theta}(\sin\theta\partial_{\theta})+\frac{1}{sin^{2}\theta}\partial_{\varphi\varphi}]\]
+$\nabla^{2}\frac{1}{r}=-4\pi\delta(\vec{r})$
+
+\textcolor{red}{常用积分}
+\begin{itemize}
+    \item $\int xe^{-ax^{2}}dx=-\frac{1}{2a}e^{-ax^{2}}$
+    \item $\int_{0}^{+\infty}x^{n}e^{-ax}dx=\frac{n!}{a^{n+1}}$
+    \item $\int_{0}^{+\infty}x^{2n-1}e^{-ax^{2}}dx=\frac{(n-1)!}{2a^{n}}$ (原文 $n!$ 似为 $(n-1)!$)
+    \item $\int_{0}^{+\infty}x^{2n}e^{-ax^{2}}dx=\frac{(2n-1)!!}{2^{n+1}a^{n}}\sqrt{\frac{\pi}{a}}$
+    \item $\int_{-\infty}^{+\infty}cos(\omega x)e^{-ax^{2}}dx=\sqrt{\frac{\pi}{a}}e^{-\frac{\omega^{2}}{4a}}$
+\end{itemize}
+
+\textcolor{red}{常用傅里叶变换}
+\begin{itemize}
+    \item $\sum_{n=-\infty}^{+\infty}e^{-jn\Omega t}=\frac{2\pi}{\Omega}\delta_{\frac{2\pi}{\Omega}}(t)=T\delta_{T}(t)$
+    \item $\sum_{n=-\infty}^{+\infty}e^{-jnT\omega}=\frac{2\pi}{T}\delta_{\frac{2\pi}{T}}(\omega)=\Omega\delta_{\Omega}(\omega)$
+    \item $\int_{-\infty}^{+\infty}e^{-j\omega t}dt=2\pi\delta(\omega)$
+    \item $F[1]=2\pi\delta(\omega)$
+    \item $F[\delta_{T}(t)]=\frac{2\pi}{T}\delta_{\frac{2\pi}{T}}(\omega)$
+    \item $F[e^{j\omega_{C}t}]=2\pi\delta(\omega-\omega_{C})$
+    \item $F[\sin\omega_{C}t]=\pi[\delta(\omega+\omega_{C})+\delta(\omega-\omega_{C})]$
+    \item $F[\sin\omega_{C}t]=j\pi[\delta(\omega+\omega_{C})-\delta(\omega-\omega_{C})]$
+    \item $F[e^{-at}u(t)]=\frac{1}{a+j\omega}$
+    \item $F[u(t)]=\frac{1}{j\omega}+\pi\delta(\omega)$
+    \item $F[sgn(t)]=\frac{2}{j\omega}$
+    \item $F[\frac{1}{t}]=-j\pi sgn(\omega)$
+    \item $F[I_{|t|<\frac{\tau}{2}}]=\tau Sa(\frac{\omega\tau}{2})$
+    \item $F[Sa(\omega_{C}t)]=\frac{\pi}{\omega_{C}}I_{|\omega|<\omega_{C}}$
+\end{itemize}
+
+\textcolor{red}{三角函数}
+\begin{itemize}
+    \item $\sin\alpha+\sin\beta=2\sin\frac{\alpha+\beta}{2}cos\frac{\alpha-\beta}{2}$
+    \item $\sin\alpha-\sin\beta=2\cos\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}$
+    \item $\sin\alpha+\sin\beta=2\cos\frac{\alpha+\beta}{2}cos\frac{\alpha-\beta}{2}$
+    \item $\sin\alpha-\sin\beta=-2\sin\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}$
+    \item $\sin\alpha\cos\beta=\frac{1}{2}[sin(\alpha+\beta)+sin(\alpha-\beta)]$
+    \item $\sin\alpha\sin\beta=\frac{1}{2}[sin(\alpha+\beta)-sin(\alpha-\beta)]$
+    \item $\sin\alpha\cos\beta=\frac{1}{2}[cos(\alpha+\beta)+cos(\alpha-\beta)]$
+    \item $\sin\alpha\sin\beta=-\frac{1}{2}[cos(\alpha+\beta)-cos(\alpha-\beta)]$
+\end{itemize}
+\end{multicols}
+\end{document}

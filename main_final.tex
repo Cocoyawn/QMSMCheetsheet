@@ -1,0 +1,599 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Quantum Mechanics Cheat Sheet - 完整转录版
+%
+% 编译方式: 请使用 XeLaTeX 或 LuaLaTeX 编译
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt,landscape,a4paper]{article}
+% --- 中文与数学包 ---
+\usepackage[fontset=ubuntu]{ctex} % 必须用 XeLaTeX/LuaLaTeX 编译
+\usepackage{amssymb,amsmath,amsthm,amsfonts}
+\usepackage[T1]{fontenc}
+% --- 布局包 ---
+\usepackage{multicol,multirow}
+\usepackage{calc}
+\usepackage{ifthen}
+\usepackage[landscape]{geometry}
+\usepackage{booktabs} % 好看的表格
+% --- 其他 ---
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue]{hyperref}
+\usepackage{enumitem} % <-- 1. 添加这个宏包
+\usepackage{color}  %导言区调用color宏包
+\setlist{nosep}
+\usepackage{graphicx}
+% 模板中的页面设置 (Page geometry from main.tex)
+% \ifthenelse{\lengthtest { \paperwidth = 11in}}
+%     { \geometry{top=.5in,left=.5in,right=.5in,bottom=.5in} }
+% 	{\ifthenelse{ \lengthtest{ \paperwidth = 297mm}}
+% 		{\geometry{top=1cm,left=1cm,right=1cm,bottom=1cm} }
+% 		{\geometry{top=1cm,left=1cm,right=1cm,bottom=1cm} }
+% 	}
+\ifthenelse{\lengthtest { \paperwidth = 11in}}
+    { \geometry{top=0.05in,left=0.05in,right=0.05in,bottom=0.05in} }
+	{\ifthenelse{ \lengthtest{ \paperwidth = 297mm}}
+		{\geometry{top=0.2cm,left=0.2cm,right=0.2cm,bottom=0.2cm} }
+		{\geometry{top=0.2cm,left=0.2cm,right=0.2cm,bottom=0.2cm} }
+	}
+\pagestyle{empty} % 无页眉页脚
+
+% 模板中的章节样式 (Section formatting from main.tex)
+\makeatletter
+\renewcommand{\subsection}{\@startsection{section}{1}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%
+                                {\normalfont\large\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsection}{2}{0mm}%
+                                {-1explus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%
+                                {\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {1ex plus .2ex}%
+                                {\normalfont\small\bfseries}}
+\makeatother
+\setcounter{secnumdepth}{0} % 不显示章节编号
+\setlength{\parindent}{0pt} % 无段首缩进
+% \setlength{\parskip}{0pt plus 0.5ex} % 段落间距
+\setlength{\parskip}{0pt} % 段落间距
+% -----------------------------------------------------------------------
+
+\begin{document}
+
+\raggedright
+% \footnotesize % 使用更小的字体以容纳更多内容
+\footnotesize
+
+% \begin{center}
+%      \Large{\textcolor{blue}{量子力学 Cheat Sheet}} \\
+% \end{center}
+\begin{multicols}{4} % 设置为四栏
+\setlength{\premulticols}{1pt}
+\setlength{\postmulticols}{1pt}
+\setlength{\multicolsep}{1pt}
+\setlength{\columnsep}{2pt}
+
+\setlength{\abovedisplayskip}{0pt}
+\setlength{\belowdisplayskip}{0pt}
+\setlength{\abovedisplayshortskip}{6pt}
+\setlength{\belowdisplayshortskip}{6pt}
+
+% 同时调整段落和行间距
+\setlength{\parskip}{0pt}
+\setlength{\lineskip}{0pt}
+\setlength{\lineskiplimit}{0pt} 
+
+\colorbox{yellow}{\textcolor{red}{第四部分 微扰论及其他近似方法}}
+
+\textcolor{red}{非简并微扰论}:$\hat{H}=\hat{H}_0+\hat{H}'$,零级方程 $\hat{H}_0 \psi_n^{(0)}=E_n^{(0)}\psi_n^{(0)}$ 已知（可解）
+一级方程 $(\hat{H}_0-E_n^{(0)})\psi_n^{(1)}=-(\hat{H}'-E_n^{(1)})\psi_n^{(0)}$
+
+二级方程 $(\hat{H}_0-E_n^{(0)})\psi_n^{(2)}=-(\hat{H}'-E_n^{(1)})\psi_n^{(1)}+E_n^{(2)}\psi_n^{(0)}$
+
+约定各高级近似解与零级近似解都正交,$\langle\psi_n^{(0)}|\psi_n^{(s)}\rangle=0$
+$E_n=E_n^{(0)}+E_n^{(1)}+\cdots=E_n^{(0)}+H_{nn}'+\sum_m' \frac{|H_{mn}'|^2}{E_n^{(0)}-E_m^{(0)}}+\cdots$
+$\psi_n = \psi_n^{(0)}+\psi_n^{(1)}+\cdots = \psi_n^{(0)}+\sum_m' \frac{H_{mn}'}{E_n^{(0)}-E_m^{(0)}}\psi_m^{(0)}+\cdots$
+
+一级微扰能 $E_n^{(1)}=\int\psi_n^{(0)*}\hat{H}'\psi_n^{(0)}d\tau=H_{nn}'$
+
+二级微扰能 $E_n^{(2)}=\sum_{m\neq n}' \frac{|H_{mn}'|^2}{E_n^{(0)}-E_m^{(0)}}$
+
+一级微扰波函数 $\psi_n^{(1)}=\sum_m' \frac{H_{mn}'}{E_n^{(0)}-E_m^{(0)}}\psi_m^{(0)}$,$H_{mn}'=\int\psi_m^{(0)*}\hat{H}'\psi_n^{(0)}d\tau$
+
+微扰论适用的条件 $|\frac{H_{mn}'}{E_n^{(0)}-E_m^{(0)}}| \ll 1$
+
+\textcolor{red}{简并微扰论}:微扰展开 $E_n=E_n^{(0)}+E_n^{(1)}+\cdots$,$ \psi_n=\psi_n^{(0)}+\psi_n^{(1)}+\cdots $
+其中 $\hat{H}^{(0)}\psi_n^{(0)}=E_n^{(0)}\psi_n^{(0)}$,$E_n^{(0)}$ 简并,$\hat{H}^{(0)}\varphi_{ni}^{(0)}=E_n^{(0)}\varphi_{ni}^{(0)}$
+$i=1,2,\cdots,k$,$f_n=k$,引入微扰后设 $\psi_n^{(0)}=\sum_{i=1}^k C_i^{(0)}\varphi_{ni}^{(0)}$
+能量的一级修正 $E_n^{(1)}$ 由久期方程 $\det|H_{ji}'-E_n^{(1)}\delta_{ji}|=0$
+求出.
+
+能量的一级近似为 $E_n=E_n^{(0)}+E_n^{(1)}$（可消除部分简并,
+当 $E_n^{(1)}$ 不同时,若 $E_n^{(1)}$ 相同则不可消除简并）
+由 $\sum_{i=1}^k C_i^{(0)}(H_{ji}'-E_n^{(1)}\delta_{ji})=0$ 可解出 $C_i^{(0)}$,（$C_i^{(0)}$ 为久期方程
+特征值 $E_n^{(1)}$ 对应的特征向量）,代入 $\psi_n^{(0)}=\sum_{i=1}^k C_i^{(0)}\varphi_{ni}^{(0)}$
+即得零级近似波函数（每个不同的特征向量对应一个不同的零级近似波函数,解除简并）
+$H_{ji}'=\int\phi_{nj}^{(0)*}\hat{H}'\phi_{ni}^{(0)}d\tau$,当 $\hat{H}'$ 宇称为负时,相同宇称态之间的矩阵元为零
+
+零级波函数：$\psi_{nl}^{(0)} = \sum_{j=1}^{k} c_{jl}^{(0)} \phi_{nj}^{(0)}$
+
+一级修正波函数：$\psi_{nl}^{(1)} = \sum_{m} c_{ml}^{(1)} \phi_{m}^{(0)}$
+
+二级能量修正：$E_{nl}^{(2)} = \sum_{m} \frac{\left| \displaystyle\int \phi_{m}^{(0)*} \hat{H}' \psi_{nl}^{(0)} \, d\tau \right|^2}{E_{n}^{(0)} - E_{m}^{(0)}}$
+
+\textcolor{red}{Zeeman效应}: 在外磁场中原子的能级会发生分裂.
+
+\textcolor{red}{正常Zeeman效应}: $\widehat{H}=\widehat{H_{0}}+\frac{\mu_{B}B_{0}}{\hbar}(\widehat{L_{z}}+2\widehat{S_{Z}})$,外磁场作用很强,相比之下可以略去自旋轨道耦合:在没有外磁场时的一条谱线在外磁场中分裂为三条.
+
+\textcolor{red}{反常Zeeman效应}: $\widehat{H}=\widehat{H_{0}}+\widehat{H_{LS}}+\frac{\mu_{B}B_{0}}{\hbar}(\widehat{L_{Z}}+2\widehat{S_{Z}})$,外磁场很弱,$\widehat{H_{LS}}$不能忽略,光谱线分裂为偶数条.
+
+\textcolor{red}{Stark效应}: 原子或分子在外电场作用下能级和光谱发生分裂的现象.具体地讲,就是在电场强度约为100万伏/厘米时,原子发射的谱线的图案是对称的,其间隔大小与电场强度成正比（4度简并,$E_{2}^{(1)}=\pm 3e\varepsilon a,0,0$）
+
+% \textcolor{red}{自旋-轨道耦合效应}: 除了Coulomb作用外,价电子的自旋磁矩还收到来自电子轨道运动的内磁场的作用,电子的自旋磁矩与内磁场的相互作用能$H_{LS}=\xi(r)\hat{L}\cdot \hat{S}$引起能级劈裂,形成能谱双线结构.
+
+\colorbox{yellow}{\textcolor{red}{第五部分 量子跃迁}}
+
+\textcolor{red}{含时微扰下的薛定谔方程}：
+$i\hbar \frac{\partial \Psi}{\partial t} = \bigl( \hat{H}_0 + \hat{H}'(t) \bigr) \Psi(t)$
+
+\textcolor{red}{在 $\hat{H}_0$ 表象中展开}：
+$\Psi(t) = \sum_n a_n(t) \exp\left( -\frac{iE_n t}{\hbar} \right) \phi_n$
+其中 $\phi_n$ 是 $\hat{H}_0$ 的定态本征函数，$E_n$ 为对应本征值。
+
+\textcolor{red}{演化方程}：
+$i\hbar \frac{da_m(t)}{dt} = \sum_{n} H'_{mn}(t) e^{i\omega_{mn}t} a_n(t)$
+其中$H'_{mn}(t) = \langle \phi_m | \hat{H}'(t) | \phi_n \rangle, \quad 
+\omega_{mn} = \frac{1}{\hbar}(E_m - E_n)$
+
+\textcolor{red}{微扰近似}：
+$a_m(t)=a_m^{(0)}+a_m^{(1)}(t)$, \ $a_m^{(0)}=\delta_{mk}$(初态为k), \ $a_m^{(1)}(t) = \frac{1}{i\hbar} \int_{0}^{t} H'_{mk}(t') e^{i\omega_{mk}t'} dt'$
+
+\textcolor{red}{谱线相对强度}：$w=\frac{d}{dt}|a_m(t)|^2$(跃迁速率)
+
+\textcolor{red}{光驱动电偶极跃迁}:扰动项 $H'(t) = -e\vec{x} \cdot \vec{E}_0 \sin(\omega t)$
+$$a_m(t) \approx \frac{e\vec{E}_0 \cdot \vec{x}_{mk}}{2\hbar} \left[ \frac{e^{i(\omega_{mk}+\omega)t}-1}{i(\omega_{mk}+\omega)} - \frac{e^{i(\omega_{mk}-\omega)t}-1}{i(\omega_{mk}-\omega)} \right]$$
+共振条件: $\omega_{mk} = \pm \omega$,微扰法成立条件$|a_m^{(1)}(t)|^2\ll1$,尖锐共振($\omega_{mk}-\omega=0$)且t足够大时微扰法失效
+
+\textcolor{red}{选择定则}:$\Delta l = \pm 1, \quad \Delta m = 0, \pm 1, \quad \Delta m_s = 0$
+
+\textcolor{red}{Rabi 振荡}:$H = H_0 + H'(t)$, \ $H'(t) = + e\vec{E}_0 \cos(\omega t) \cdot \vec{x}$,
+求解方程$i\hbar \frac{da_m}{dt} = \sum_{n=1,2} H'_{mn}(t) e^{i\omega_{mn}t} a_n(t)$
+$\hat{H}'_{mn}(t) = e E_0 \cdot x_{mn} \cos(\omega t)$, \ 
+$x_{mn} = \langle \psi_m | x | \psi_n \rangle$, \ $x_{11}=x_{22}=0$(宇称性)
+
+$i\hbar \frac{da_1}{dt} = \frac{eE_0 \cdot x_{12}}{2} \left[ e^{i(\omega+\omega_{12})t} + e^{i(-\omega+\omega_{12})t} \right] a_2$
+
+$i\hbar \frac{da_2}{dt} = \frac{eE_0 \cdot x_{21}}{2} \left[ e^{i(-\omega+\omega_{21})t} + e^{i(\omega+\omega_{21})t} \right] a_1$
+
+\textbf{旋波近似}：$\omega = \omega_{21}$留共振项,记$\Omega = \frac{eE_0 \cdot x_{12}}{2\hbar}$
+
+化简得:$i \frac{da_1}{dt} = \Omega a_2, \quad i \frac{da_2}{dt} = \Omega^* a_1$ 
+
+初始条件:$a_1(0)=1$, $a_2(0)=0$
+
+解得$a_1(t) = \cos(|\Omega| t), \quad a_2(t) = -i \frac{|\Omega|}{\Omega} \sin(|\Omega| t)$
+
+\textcolor{red}{跃迁只发生在相反宇称的态之间}:x为奇函数,,若两态宇称相同(偶函数),则$\langle \psi_f | \vec{x} | \psi_i \rangle=0$(奇函数全空间积分为0)
+
+\colorbox{yellow}{\textcolor{red}{第六部分 全同粒子}}
+
+\textcolor{red}{全同粒子}: 全部内禀性质相同的一类微观粒子.全同粒子体系:多电子原子中的电子系、固体中的“公有”电子、原子核中的质子系和中子系.
+
+\textcolor{red}{全同性假设}: 全同粒子体系中任意两个全同粒子交换都不改变体系的物理状态.任意交换两个全同粒子,体系的波函数或者不变,或者只改变一个符号.任意交换两个全同粒子,体系得哈密顿量不变.
+
+\textcolor{red}{玻色子}: 具有整数自旋粒子必须服从对易规则,组成的全同粒子体系的总波函数对于位置间置换必是对称的,$\hat{P}_{ij}\Psi=\Psi$,体系遵从Bose-Einstein统计.自旋为$\hbar$的整数倍,如$\pi$子(S=0)、光子(S=1)、偶数个费米子构成的粒子为玻色子.
+
+\textcolor{red}{费米子}: 具有半整数自旋粒子必须服从反对易规则,组成的全同粒子体系的总波函数对于粒子间置换必是反对称的,$\hat{P}_{ij}\Psi=-\Psi$,体系遵从Fermi-Dirac统计.自旋为$\hbar$的半整数倍,如电子、质子、中子(S=1/2)、奇数个费米子构成的粒子为费米子.
+
+\textcolor{red}{泡利不相容原理}: 不可能有两个或更多的费米子处于完全相同的量子状态中.证明:若两个Femi子波函数相同,则系统波函数两项相消,最终恒0.
+
+\textcolor{red}{单粒子体系波函数}:无耦合体系,总波函数是单个粒子波函数乘积.$\Psi(q_{1},\dots q_{N})=\Psi_{1}(q_{1})\dots \Psi_{N}(q_{N})$ 
+
+\textcolor{red}{二粒子体系波函数}: 单粒子近似、对称化、反对称化
+
+单粒子近似 $\Psi(q_1,q_2)=\psi_1(q_1)\psi_2(q_2)$
+
+（反）对称化 $\Psi_S(q_1,q_2)=\frac{1}{\sqrt{2}}[\psi_1(q_1)\psi_2(q_2)\pm\psi_1(q_2)\psi_2(q_1)]$
+
+
+\textcolor{red}{波色、费米子体系波函数}: 某单粒子态上可以存在多个全同波色子,不允许有两个（及多个）全同费米子.
+
+两个独立 Bose 子体系:$\hat{P}_{12}\Psi_{k_1k_2}^S(q_1,q_2)=\Psi_{k_1k_2}^S(q_1,q_2)$
+
+1. $k_1=k_2=k$,$\Psi_{kk}^S(q_1,q_2)=\phi_k(q_1)\phi_k(q_2)$
+
+2. $k_1\neq k_2$,$\Psi_{k_1k_2}^S(q_1,q_2)=\frac{1}{\sqrt{2}}[\phi_{k_1}(q_1)\phi_{k_2}(q_2)+\phi_{k_1}(q_2)\phi_{k_2}(q_1)]$
+
+$N$ 个独立 Bose 子:设有 $n_i$ 个处于 $k_i$ 态,$i=1,2,\cdots,N$,$n_i\geq 0$
+$\sum_{i=1}^N n_i=N$,有 $\Psi_{n_1\cdots n_N}^S(q_1,\cdots,q_N)=\sqrt{\frac{\prod_i n_i!}{N!}}\sum_P P[\varphi_{k_1}(q_1)\cdots\varphi_{k_N}(q_N)]$
+其中 $P$ 为只对处于不同单粒子态上的粒子进行对换,
+所构成的置换,共有 $\frac{N!}{\prod_i n_i!}=\frac{N!}{n_1!n_2!\cdots n_N!}$
+
+% \textcolor{red}{密度算符}:
+
+% 纯态:$\rho=|\psi><\psi|=\sum_{m,n}c_m^*c_n|\psi_m><\psi_n|$(非对角形式,有相干性)
+
+% 混合态:$\rho=|\psi><\psi|=\sum_{n}P_n|\psi_n><\psi_n|$(对角形式,无相干性)
+
+\colorbox{yellow}{\textcolor{red}{第七部分 热力学基础}}
+
+\textcolor{red}{孤立体系}:与外界没有能量(做功/传热)和物质交换
+
+\textcolor{red}{封闭体系}:能量交换,物质不交换;\textcolor{red}{开放体系}:都交换
+
+\textcolor{red}{平衡态}:孤立体系经过足够长的时间以后将会达到一种状态,宏观性质长时间不变,\textbf{不再有宏观有序运动}.宏观量有确定数值.互为热平衡的体系具有相同温度.
+
+\textcolor{red}{状态参量/函数}平衡态下,一组相互独立的宏观量作为状态参量(V,T).其它宏观量都可写成状态参量的状态函数.状态参量可以全微分,功和热量不行,是过程量.
+
+\textcolor{red}{比热}:$C_V=(\frac{\partial E}{\partial T})_V$;$C_P=(\frac{\partial H}{\partial T})_P$;理想气体$C_P-C_V=Nk,dE=C_VdT$
+
+\textcolor{red}{可逆过程}:1.准静态(缓慢,每刻都是平衡态)2.无摩擦
+
+e.g:卡诺循环:等温压缩/膨胀+绝热压缩/膨胀
+
+\textcolor{red}{热力学定律}:1.$dE=\text{\dj}Q+\text{\dj}W$.
+
+2.克:不可能把热量从低温物体传到高温物体而不引起其他变化.开:不可能从单一热源取得热量使之完全变成有用功而不引起其他变化:\ $dS\geq\frac{\text{\dj}Q}{T}$,可逆取=
+
+3.不可能用有限的步骤使系统的温度降低到绝对零度
+
+\textcolor{red}{卡诺定理}:无论工作物质,可逆热机效率均相等且最高
+
+\textcolor{red}{克劳修斯不等式}:$\oint\frac{\text{\dj}Q}{T}\leq0$,可逆过程取=
+
+\textcolor{red}{理想气体熵变}:$dS=C_Vln(\frac{T_f}{T_i})+Nkln(\frac{V_f}{V_i})$
+
+\textcolor{red}{特性函数}:$dE=TdS-PdV$
+
+$H=E+PV,dH=TdS+VdP$
+
+$F=E-TS,dF=-PdV-SdT$
+
+$G=F+PV,dG=VdP-SdT$
+
+\textcolor{red}{强度/广延量}:强度量:T,P与N无关;广延量:S,V,P与N有关.化学势$\mu=(\frac{\partial G}{\partial N})_{T,P}=\frac{G}{N}$
+
+\colorbox{yellow}{\textcolor{red}{第八部分 近独立粒子系统的统计分布}}
+
+\textcolor{red}{近独立粒子系统}:粒子间作用的平均能量远小于单粒子平均能量,总能量为各单粒子能量之和.如理想气体.
+
+\textcolor{red}{定域粒子}:被限制在一定范围内震动并可由位置来区别的粒子,可区分,服从玻尔兹曼分布.如:晶体中处在格点上的原子或原子中的内层电子、顺磁性固体、核自旋系统
+
+\textcolor{red}{分布}:$\varepsilon_i$是单粒子的第 $i$ 能级,该能级上有 $n_i$ 个粒子,$n_i$ 的集合为分布$\{n_i\}$.一个分布对应许多不同\textcolor{red}{微观状态}(N个粒子在各量子状态上的某种特定占据方式)
+
+% \textcolor{red}{准粒子}:具有粒子属性而无粒子实体的粒子
+
+\textcolor{red}{玻尔兹曼系统}:粒子可以分辨,一个量子态可以容纳的粒子数不受限制.
+\textcolor{red}{玻色系统}:由不可分辨的全同近独立玻色子组成的系统.粒子占据态不受限制.
+\textcolor{red}{费米系统}:由不可分辨的全同近独立费米子组成的系统.同一个个体量子态上的粒子数最多只能是 $1$,$g_i \geq n_i$
+
+\textcolor{red}{等概率假设}:平衡态孤立系统,各微观态出现几率相等.
+
+\textcolor{red}{最可几分布}:平衡态孤立系统$W\{n_i\}$最大的分布$\{n_i\}$;\textcolor{red}{最可几方法}:如果最可几分布远大于其它分布,则可以用最可几分布代替平均分布$\bar{n}_i\approx n_{i,\text{最可几}}$
+
+\textcolor{red}{非简并条件}:$e^{\alpha} \gg 1$,\textcolor{red}{或$n_i/g_i \ll 1$},即每个能级粒子数远小于其简并度,或每个量子态平均占据数远小于$1$.泡利原理不起作用,玻色分布与费米分布在非简并条件下都趋于半经典分布.如:稀薄气体、高温情况
+
+\textcolor{red}{四种重要分布}:
+
+\scalebox{0.9}{ % 开始缩放,比例为 0.8
+\begin{tabular}{lcc}
+\hline
+\textcolor{red}{分布类型} & \textcolor{red}{微观状态数} $W\{n_i\}$ & \textcolor{red}{最可几分布} $n_i$ \\
+\hline
+Bose 子 & $\prod_i \frac{(n_i+g_i-1)!}{n_i!(g_i-1)!}$ & $\frac{g_i}{e^{\alpha+\beta\varepsilon_i}-1}$ \\
+\hline
+Fermi 子 & $\prod_i \frac{g_i!}{n_i!(g_i-n_i)!}$ & $\frac{g_i}{e^{\alpha+\beta\varepsilon_i}+1}$ \\
+\hline
+半经典近似 & $\prod_i \frac{g_i^{n_i}}{n_i!}$ & $g_i e^{-\alpha-\beta\varepsilon_i}$ \\
+\hline
+定域/可区分粒子 & $N! \prod_i \frac{g_i^{n_i}}{n_i!}$ & $g_i e^{-\alpha-\beta\varepsilon_i}$ \\
+\hline
+\end{tabular}
+} % 结束缩放
+
+\textcolor{red}{算$W\{n_i\}$}:
+1.玻色:隔板(首位量子态);2.费米:组合
+
+3. 玻尔兹曼/定域粒子:粒子可分辨且单量子态可容纳粒子数不限,总微观状态数为
+$W_{m.b.}\{n_i\} = \frac{N!}{\prod_i n_i!} \prod_i g_i^{n_i} = N! \prod_i \frac{g_i^{n_i}}{n_i!}$
+
+4. 半经典:由$n_i/g_i \ll 1$ 得$\ln W_{F/B}\{n_i\}\approx \prod_i \frac{g_i^{n_i}}{n_i!}$
+
+\textcolor{red}{$\alpha,\beta$}:$\beta = 1/kT$, $\alpha = -\mu/kT$,其中 $k$ 为 玻尔兹曼 常数,$T$ 为温度,$\mu$ 为化学势（发生 BEC 时化学势为 $0$）.
+
+\textcolor{red}{最可几方法求分布}:
+1. 用Stirling公式$ln(x!)=x(lnx-1)$,并适当忽略常数1,求 $\ln W\{n_i\}$ ；
+2. Lagrange 待定乘子法,构造 $F(\{n_i\}, \alpha, \beta) = \ln W\{n_i\} + \alpha(N - \sum_i n_i) + \beta(E - \sum_i n_i \varepsilon_i)$,解 $\partial F / \partial n_i = 0$ 可得分布情况 $\{n_i\}$.
+
+\textcolor{red}{准连续}:实际统计系统,只要温度不太低,体积足够大,粒子的任意两
+个相邻能级之间的间隔 $\Delta\varepsilon_{i}\ll kT$,粒子的能量可以看成是准连续的.此时$n(\varepsilon)d\varepsilon=e^{-\alpha-\beta\varepsilon}g(\varepsilon)d\varepsilon$.
+
+\textcolor{red}{态密度}:准连续时,粒子能量在 $\varepsilon \to \varepsilon + d\varepsilon$ 间的量子态数为 $g(\varepsilon)d\varepsilon=\frac{d\Omega(\varepsilon)}{h_r}J$,为能级 $\varepsilon$ 的简并度,$g(\varepsilon)$ 为态密度.$z=\int e^{-\beta\varepsilon}g(\varepsilon)d\varepsilon$
+
+\textcolor{red}{$\mu$ 空间}:以广义坐标和广义动量为直角坐标基矢的 $2r$ 维空间.\textcolor{red}{相点}:相间的一个点（粒子的一个运动状态）
+\textcolor{red}{相体积}:粒子运动状态代表点在 $\mu$ 空间充斥的范围（等能面所包围的相空间体积）
+
+\textcolor{red}{极限原理}:能量准连续时,自由度为 $\gamma$ 的粒子的量子数足够大的状态,一个量子态在 $\mu$空间中对应 $h^\gamma$ 的相体积.
+
+\textcolor{red}{能量曲面包围的 $\mu$ 空间相体积}
+
+1. 三维准自由粒子 $\Omega(\varepsilon) = \iiint\limits_V dx dy dz \iiint\limits_{H \leq \varepsilon} dp_x dp_y dp_z = V \frac{4}{3} \pi (2m\varepsilon)^{\frac{3}{2}}$
+$\varepsilon = \frac{1}{2m}(p_x^2 + p_y^2 + p_z^2)$
+
+2. 一维线性谐振子
+$\varepsilon = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 x^2$,$\Omega(\varepsilon) = \iint\limits_{H \leq \varepsilon} dx dp_x = \frac{2\pi\varepsilon}{\omega}$（$\frac{p^2}{2m\varepsilon} + \frac{x^2}{\frac{2\varepsilon}{m\omega^2}} = 1$）
+
+3. 转子,$r=2$,$\theta, \phi, p_{\theta}, p_{\phi}$
+$\varepsilon = \frac{1}{2I}(p_{\theta}^2 + \frac{p_{\phi}^2}{\sin^2\theta})$,$\frac{p_{\theta}^2}{2I\varepsilon} + \frac{p_{\phi}^2}{2I\varepsilon \sin^2\theta} = 1$,$\iint dp_{\theta} dp_{\phi} = 2\pi I\varepsilon \sin\theta$
+$\Omega(\varepsilon) = \int d\theta d\phi dp_{\theta} dp_{\phi} = 8\pi^2 I\varepsilon$
+
+\textcolor{red}{态密度的计算（非相对论、相对论、一、二、三维）}
+非相对论:$p=\sqrt{2m\varepsilon}$,$J$ 为粒子自旋简并度,$m \neq 0$ 粒子自旋 $S$,则 $J=2S+1$
+
+
+\textcolor{red}{三维}:$g(\varepsilon)d\varepsilon = \int \frac{J}{h^3} dx dy dz dp_x dp_y dp_z = \frac{JV}{h^3} 4\pi p^2 dp$
+$\quad\quad\quad\quad = \frac{JV}{h^3} 4\pi \cdot 2m\varepsilon \cdot \frac{m}{\sqrt{2m\varepsilon}} d\varepsilon = \frac{2\pi JV}{h^3} (2m)^{3/2} \sqrt{\varepsilon} d\varepsilon$
+
+\textcolor{red}{二维}:$g(\varepsilon)d\varepsilon = \int \frac{J}{h^2} dx dy dp_x dp_y = \frac{JL^2}{h^2} 2\pi p dp = \frac{JL^2}{h^2} 2\pi \sqrt{2m\varepsilon} \frac{m}{\sqrt{2m\varepsilon}} d\varepsilon$
+$\quad\quad\quad\quad = \frac{2\pi JL^2}{h^2} m d\varepsilon$
+
+\textcolor{red}{一维}:$g(\varepsilon)d\varepsilon = \int \frac{J}{h} dx dp_x = \frac{JL}{h} \frac{m}{\sqrt{2m\varepsilon}} d\varepsilon = \frac{JL}{h} (m/2\varepsilon)^{1/2} d\varepsilon$
+
+\textcolor{red}{相对论}:$\varepsilon = cp$,光子为 Bose 子 $S=1$,但 $J=2$（两种偏振）
+
+
+\textcolor{red}{三维}:$g(\varepsilon)d\varepsilon = \int \frac{J}{h^3} dx dy dz dp_x dp_y dp_z = \frac{JV}{h^3} 4\pi p^2 dp$
+$\quad\quad\quad\quad = \frac{JV}{h^3} 4\pi \frac{\varepsilon^2}{c^2} \frac{1}{c} d\varepsilon = \frac{4\pi VJ}{(ch)^3} \varepsilon^2 d\varepsilon$
+
+\textcolor{red}{二维}:$g(\varepsilon)d\varepsilon = \int \frac{J}{h^2} dx dy dp_x dp_y = \frac{JL^2}{h^2} 2\pi p dp = \frac{JL^2}{h^2} 2\pi \frac{\varepsilon}{c} \frac{1}{c} d\varepsilon$
+$\quad\quad\quad\quad = \frac{2\pi JL^2}{(ch)^2} \varepsilon d\varepsilon$
+
+\textcolor{red}{一维}:$g(\varepsilon)d\varepsilon = \int \frac{J}{h} dx dp_x = \frac{JL}{h} \frac{1}{c} d\varepsilon = \frac{JL}{ch} d\varepsilon$
+
+\colorbox{yellow}{\textcolor{red}{第七部分 玻尔兹曼统计理论及其应用}}
+
+\textcolor{red}{配分函数}:$z(\beta,V)=\sum_i g_ie^{-\beta\varepsilon_i(V)}$,是以 $\beta$,$V$ 为变量的特性函数,量子力学解$\varepsilon_i,g_i$.$N=\sum g_ie^{-\alpha-\beta\varepsilon_i}$,得$\alpha=\ln(\frac{z}{N})$.准连续:$z(\beta,y)=\int e^{-\beta\varepsilon}g(\varepsilon)d\varepsilon$.
+
+\textcolor{red}{由配分函数得热力学函数}
+$\bar{E}=\sum_i\varepsilon_in_i=-N\frac{\partial\ln z}{\partial\beta}$ \ $P=\sum_i-\frac{d\varepsilon_i}{dV}n_i=\frac{N}{\beta}\frac{\partial\ln z}{\partial V}$ \ $C_V=(\frac{\partial\bar{E}}{\partial T})_V$ \ 
+$S=k\ln W_{s}\{n_i\}=Nk[\ln \frac{ez}{N}-\beta\frac{\partial\ln z}{\partial\beta}]$（半经典)
+$W_0=1,S_0=0$. \ 
+$S=Nk[\ln z-\beta\frac{\partial\ln z}{\partial\beta}]$(定域) \ 
+
+自由能:$F=\bar{E}-TS=-NkT\ln\frac{ez}{N}$（半经典）\ $F=-NkT\ln z$（定域）
+
+化学势:$\mu=(\frac{\partial F}{\partial N})_{T,V}=-kT\ln\frac{z}{N}$,可得 $\alpha=-\frac{\mu}{kT}$
+
+\textcolor{red}{玻尔兹曼关系}:$S=k\ln W\{n_i\}$,其中 $S$ 为熵,$k$ 为 玻尔兹曼 常数,$W\{n_i\}$ 为系统微观状态数.
+
+\textcolor{red}{理想气体}:一般气体在常温、常压下满足非简并条件 $e^\alpha\gg 1$,半经典分布
+单原子分子理想气体:只有平动,自旋 $S=0$,$g(\varepsilon)d\varepsilon=\frac{2\pi V(2m)^{3/2}}{h^3}\sqrt{\varepsilon}d\varepsilon$
+$z(\beta,V)=\int_0^\infty e^{-\beta\varepsilon} g(\varepsilon)d\varepsilon=\frac{4\pi V(2m)^{3/2}}{h^3}\int_0^\infty e^{-\beta u^2} u^2 du (u=\sqrt{\varepsilon})=\frac{V}{h^3}(\frac{2\pi m}{\beta})^{3/2}$
+$e^\alpha=\frac{z}{N}=\frac{V}{N}(\frac{2\pi mkT}{h^2})^{3/2}$ $\quad$ 
+
+如果有势场,将$\varepsilon$表示为势能加动能的形式,利用$z=\int e^{-\beta \varepsilon}\frac{1}{h^3}dxdydzdp_xdp_ydp_z$直接计算$z$
+
+常用积分公式:
+$\int_0^\infty e^{-\beta u^2} du = \frac{1}{2}(\frac{\pi}{\beta})^{1/2}$,$\int_0^\infty e^{-\beta u^2} u du = \frac{1}{2\beta}$
+$\int_0^\infty e^{-\beta u^2} u^n du = \frac{(n-1)(n-3)\cdots 1}{2\cdot(2\beta)^{\frac{n}{2}}}(\frac{\pi}{\beta})^{1/2}$,$n=2,4,\dots$
+$\int_0^\infty e^{-\beta u^2} u^n du = \frac{(n-1)(n-3)\cdots 2}{(2\beta)^{\frac{n+1}{2}}}$,$n=3,5,\dots$
+
+满足非简并条件 $e^\alpha\gg 1$:$V/N$ 大,气体稀薄;$T$ 大;$m$ 大
+
+$\bar{E}=-N\frac{\partial\ln z}{\partial\beta}=\frac{3}{2}NkT$ \ $C_V=(\frac{\partial\bar{E}}{\partial T})_V=\frac{3}{2}Nk$
+
+物态方程 $P=\frac{N}{\beta}\frac{\partial\ln z}{\partial V}=\frac{NkT}{V}$,则$PV=NkT$
+
+$F(T,V)=-NkT\ln\frac{ez}{N}=-NkT(\frac{3}{2}\ln T+\ln\frac{V}{N}+j+1)$
+
+$S(T,V)=-(\frac{\partial F}{\partial T})_V=Nk(\frac{3}{2}\ln T+\ln\frac{V}{N}+j+\frac{5}{2})$
+
+$\mu(T,V/N)=(\frac{\partial F}{\partial N})_{T,V}=kT(\ln\frac{N}{V}-\frac{3}{2}\ln T-j)$
+
+上式中$j=\frac{3}{2}\ln\frac{2\pi mk}{h^2}$ 为常量
+
+$H=E+PV$,$C_P=(\frac{\partial H}{\partial T})_P$,$C_V=(\frac{\partial E}{\partial T})_V$
+
+\textcolor{red}{双原子分子理想气体}:除平动外还有内部运动,$\varepsilon_i=\varepsilon_j^{tr}+\varepsilon_k^i$
+简并度 $g_i=g_j^{tr}g_k^i$,配分函数 $z(\beta,V)=z^{tr}(\beta,V)z^i(\beta)$ \ 
+$P=\frac{N}{\beta}\frac{\partial\ln z}{\partial V}=\frac{NkT}{V}$ \ $\bar{E}=-N\frac{\partial\ln z}{\partial\beta}=\frac{3}{2}NkT-N\frac{d\ln z^i}{d\beta}$
+
+平动:$\bar{E}^{tr}=\frac{3}{2}NkT$,$C_V^{tr}=\frac{3}{2}Nk$
+
+转动:特征温度$\theta^r=\frac{\hbar^2}{2Ik}$,通常几K到几十K,$T\gg\theta^r$满足,$\bar{E}^r(T)=NkT$ \ $C_V^r=Nk$,$C_V=\frac{5}{2}Nk$
+
+振动:特征温度 $\theta^v=\frac{h\nu}{k}\sim 10^3 K$,常温冻结在基态
+
+能均分定理:每个自由度对内能贡献$\frac{1}{2}NkT$
+
+% \textcolor{red}{Maxwell 速度分布律}:
+% 总粒子数为 $N$,速度在 $du_x du_y du_z$ 范围内的粒子数为
+% $n(u_x,u_y,u_z) du_x du_y du_z = N(\frac{m}{2\pi kT})^{3/2}\exp[-\frac{m}{2kT}(u_x^2+u_y^2+u_z^2)] du_x du_y du_z$
+% 单位体积中粒子数浓度为
+% $f(u_x,u_y,u_z) du_x du_y du_z = n(\frac{m}{2\pi kT})^{3/2}\exp[-\frac{m}{2kT}(u_x^2+u_y^2+u_z^2)] du_x du_y du_z$,$n=\frac{N}{V}$
+% 单个粒子速度在 $du_x du_y du_z$ 内出现的概率
+% $P(u_x,u_y,u_z) du_x du_y du_z = (\frac{m}{2\pi kT})^{3/2}\exp[-\frac{m}{2kT}(u_x^2+u_y^2+u_z^2)] du_x du_y du_z$
+% 速率在 $dv$ 范围内的粒子数:$du_x du_y du_z \to v^2 \sin\theta d\theta d\phi dv$
+% $n(v) dv = 4\pi N(\frac{m}{2\pi kT})^{3/2} e^{-\frac{mv^2}{2kT}} v^2 dv$
+% 最可几速率:$\frac{d}{dv}(e^{-\frac{mv^2}{2kT}} v^2)=0 \Rightarrow v_m=\sqrt{\frac{2kT}{m}}$ $\quad$ $v_m=\sqrt{\frac{2kT}{m}}$
+% 平均速率 $\bar{v}=4\pi(\frac{m}{2\pi kT})^{3/2}\int_0^\infty v e^{-\frac{mv^2}{2kT}} v^2 dv = \sqrt{\frac{8kT}{\pi m}}$ $\quad$ $\bar{v}=\sqrt{\frac{8kT}{\pi m}}$
+% $v_s^2=\bar{v^2}=4\pi(\frac{m}{2\pi kT})^{3/2}\int_0^\infty e^{-\frac{mv^2}{2kT}} v^4 dv = \frac{3kT}{m}$,$v_s=\sqrt{\frac{3kT}{m}}$ $\quad$ $v_s=\sqrt{\frac{3kT}{m}}$
+% 碰壁数:单位时间内在单位面积上碰撞的粒子数
+% $dP dAdt = f(u_x,u_y,u_z) du_x du_y du_z u_x dAdt$,$\Gamma = \int_0^\infty du_x \int_{-\infty}^\infty du_y \int_{-\infty}^\infty du_z f u_x du_x = \frac{1}{4}n\bar{v}$
+
+% 压强:$dN=u_x dt dA \cdot f(u_x)du_x$,$dI = \int_0^\infty 2mu_x^2 f(u_x) du_x dAdt = 2m n dAdt \int_0^\infty (\frac{m}{2\pi kT})^{1/2} e^{-\frac{mu_x^2}{2kT}} u_x^2 du_x$
+% $P=\frac{dI}{dAdt}=mn\bar{u_x^2}=\frac{mn}{3}\bar{v^2}=nkT$ $\quad$ 备注:考虑碰壁数
+
+\textcolor{red}{晶格振动的 Einstein 理论}:Einstein 假设:$3N$ 个振子的振动频率 $\nu_i$ 都相等,振子能量量子化,$\varepsilon_n=(n+\frac{1}{2})h\nu$(假设过于简单:3N 个振子频率相同,低温时与实验不符)
+固体中 $N$ 个原子,振动自由度 $\approx 3N (N\gg 1)$,相互作用能
+$U(x_1,\dots,x_{3N})=U_0+\sum_{i,j=1}^{3N}\frac{1}{2}C_{ij}x_i x_j$,$C_{ij}=(\frac{\partial^2 U}{\partial x_i \partial x_j})_{x_i,x_j=0}$,记$q_j=\sum_{i=1}^{3N}T_{ij}x_j$(线性变换去相关),系统能量
+$E=\sum_{i=1}^{3N}\frac{1}{2}m\dot{x}_i^2+\sum_{i,j=1}^{3N}\frac{1}{2}C_{ij}x_i x_j=\sum_{j=1}^{3N}[\frac{1}{2m}p_j^2+\frac{m}{2}(2\pi\nu)^2 q_j^2]$
+
+配分函数$z(\beta)=\sum_{n=0}^\infty e^{-\beta(n+1/2)h\nu}=\frac{e^{-\frac{1}{2}\beta h\nu}}{1-e^{-\beta h\nu}}$
+固体振动能量 $\bar{E}=-3N\frac{\partial\ln z}{\partial\beta}=3N(\frac{1}{2}h\nu+\frac{h\nu}{e^{h\nu/kT}-1})$
+Einstein 特征温度 $\theta_E=\frac{h\nu}{k}$,$C_V=(\frac{\partial\bar{E}}{\partial T})_V=3Nk E(x)$,$x=\frac{\theta_E}{T}$,$E(x)=\frac{x^2 e^x}{(e^x-1)^2}$
+
+高温极限 $T\gg\theta_E, C_V\approx 3Nk$；
+
+低温极限 $T\ll\theta_E, C_V\approx 3Nk(\frac{\theta_E}{T})^2 e^{-\theta_E/T}$
+
+\colorbox{yellow}{\textcolor{red}{第八部分 量子统计理论及其应用}}
+
+\textcolor{red}{Bose 分布和 Fermi 分布的特性函数}:
+
+Bose:$n_{i}=\frac{g_{i}}{e^{\alpha+\beta\varepsilon_{i}}-1}$,$\Phi=-\sum_{i}g_{i}\ln(1-e^{-\alpha-\beta\varepsilon_{i}})$
+
+Fermi:$n_{i}=\frac{g_{i}}{e^{\alpha+\beta\varepsilon_{i}}+1}$,$\Phi=\sum_{i}g_{i}\ln(1+e^{-\alpha-\beta\varepsilon_{i}})$
+$\alpha=-\frac{\mu}{kT}, \beta=\frac{1}{kT}$
+
+经典近似条件:$e^{\alpha}=(\frac{V}{N})(\frac{2\pi mkT}{h^{2}})^{\frac{3}{2}}\gg 1$,$n\lambda^{3}\ll 1$ ($n=\frac{V}{N}$,$\lambda=\frac{h}{\bar{p}}=\frac{h}{\sqrt{2\pi mkT}}$)
+
+约束条件:$N=\sum_{i}\frac{g_{i}}{e^{\alpha+\beta\varepsilon_{i}}\pm1}$,$\bar{E}=\sum_{i}\varepsilon_{i}\frac{g_{i}}{e^{\alpha+\beta\varepsilon_{i}}\pm 1}$
+
+\textcolor{red}{特性函数与热力学量关系}:
+
+$N=-(\frac{\partial\Phi}{\partial\alpha})_{\beta,V}$ (由 $N$ 确定 $\alpha$) \ $\bar{E}=-(\frac{\partial\Phi}{\partial\beta})_{\alpha,V}$ \ $P=\frac{1}{\beta}(\frac{\partial\Phi}{\partial V})_{\alpha,\beta}$,可用此给出物态方程
+
+熵/玻尔兹曼关系 $S=k\ln W\{n_{i}\}=k(\Phi-\beta\frac{\partial\Phi}{\partial\beta}-\alpha\frac{\partial\Phi}{\partial\alpha})$
+
+\textcolor{red}{Bose-Einstein 凝聚}:当温度从 $T_c$ 开始下降时,基态上的粒子数迅速增加,粒子数 $N_0$ 与总粒子数 $N$ 具有相同的量级（理想的 $T=0K$ 时 $ N_0=N $,即全部的粒子都集中在基态上了）,要求系统粒子数守恒.凝聚到 $\varepsilon=0$ 的粒子动量、能量和熵都为零,这种凝聚是动量空间中的凝聚.BEC是量子效应在低温的表现.
+
+
+\textcolor{red}{推导}:
+$ n_i = \frac{g_i}{e^{(\varepsilon_i-\mu)/kT}-1} > 0 $,故$e^{\frac{\varepsilon_i-\mu}{kT}} > 1 $,$ \mu < \varepsilon_0 $(基态能量),平动 $\varepsilon_0 = 0$
+故 $ \mu < 0 $,又 $ (\frac{\partial\mu}{\partial T})_{V,N} < 0 $,$ T $ 降低时 $\mu$ 升高,设$ T=T_c $ 时 $\mu=0$
+
+$ g(\varepsilon)d\varepsilon = \frac{2\pi (2m)^{3/2}}{h^3}VJ\sqrt{\varepsilon}d\varepsilon $,则$ N =  \sum_i \frac{g_i}{e^{\varepsilon_i/kT}-1}= $
+
+$\frac{2\pi V}{h^3}(2m)^{3/2} J \int_0^\infty \frac{\sqrt{\varepsilon}d\varepsilon}{e^{\varepsilon/kT_c}-1} $ ,$\frac{N}{V}=2.612 J(\frac{2\pi mkT_c}{h^2})^{3/2}$
+
+即 $ T_c = \frac{h^2}{2\pi mk}(\frac{n}{2.612 J})^{2/3} $,$ n\lambda^3(T=T_c) = 2.612 $
+
+$T < T_c$ 时 $ \mu \approx 0 $,$ N_{\varepsilon>0} = 2.612 V J (\frac{2\pi mkT}{h^2})^{3/2} = N(\frac{T}{T_c})^{3/2} $,$ N_0 = N[1-(\frac{T}{T_c})^{3/2}] $
+
+% \textcolor{red}{BEC 下 Bose 气体的宏观性质}:特性函数 $\Phi$ 的计算也要分成两个部分,$ \varepsilon=0 $ 的和 $\varepsilon > 0$ 的,基态上粒子能量与动量都为零,凝聚发生后,处于 $\varepsilon=0$ 态上的粒子对热力学量 (内能、压强、熵) 都没有贡献.因此可以只保留 $\varepsilon > 0$ 的部分,又因为在 $T < T_c$ 时 $ \alpha=0 $,可得如下推导:
+% $ \Phi(\beta,V) = -\frac{2\pi V J}{h^3}(2m)^{3/2} \int_0^\infty \sqrt{\varepsilon}\ln(1-e^{-\alpha-\beta\varepsilon}) d\varepsilon = \frac{2\pi V J}{h^3}(2m)^{3/2}\frac{2\beta}{3} \int_0^\infty \frac{\varepsilon^{3/2}}{e^{\alpha+\beta\varepsilon}-1}d\varepsilon $
+% $ = \frac{4\pi V J}{3h^3}(2m)^{3/2}\frac{1}{\beta^{3/2}} \int_0^\infty \frac{x^{3/2}dx}{e^x-1} = 1.341 V J (\frac{2\pi m}{\beta h^2})^{3/2} $,$ \bar{E} = -\frac{\partial\Phi}{\partial\beta} = 3 \cdot 1.341 V J \frac{m^{3/2}}{h^3} (kT)^{5/2} $
+% $ P = \frac{1}{\beta}\frac{\partial\Phi}{\partial V} = 2 \cdot 1.341 J \frac{m^{3/2}}{h^3} (kT)^{5/2} $,$ S = \frac{1}{T}(\bar{E}+PV) = 1.28 N k J (\frac{T}{T_c})^{3/2} \approx 2.5 \cdot 2.6 J \frac{m^{3/2}}{h^3} (kT)^{3/2} $
+% 热容量 $C_V = \begin{cases} 1.925 J N k (\frac{T}{T_c})^{3/2}, T \leq T_c \\ \frac{3}{2} N k [1+0.084 \frac{n\lambda^3}{J} + \cdots], T > T_c \end{cases}$ ($C_V$ 在 $T=T_c$ 处有一个尖点,表明系统在此处发生二级相变)
+% $T < T_c$ 时压强与体积无关,只与温度有关,$ V_c = \frac{N}{2.612}(\frac{h^2}{2\pi mkT})^{3/2} $
+
+% \textcolor{red}{关于 BEC 的几点讨论}:1. 通常 BEC 发生在玻色子体系,因为玻色子不受 Pauli
+% 不相容原理的限制；2. 对于费米子体系,通常情况下,即使在 T=0K,也不会产生
+% 粒子凝聚到零动量基态上的现象(需要其它的物理机制,Cooper 对)；3. 对于理想
+% 的玻色子体系,或者是由排斥相互作用的玻色子体系,会发生 BEC,而对于有吸
+% 引相互作用的玻色子体系,即使在 T=0K,也不会产生所以粒子凝聚到零动量基
+% 态上的现象；4. 可以证明,一维、二维的理想玻色体系也不会发生 BEC.
+
+\textcolor{red}{非简并与准连续}:非简并:$n\lambda^3\ll1$或$d\gg\lambda$(量子气体不满足);准连续:$L\gg\lambda$.$n,d,L,\lambda$分别为粒子数密度,粒子间距离,容器尺度和粒子的德布罗意波长
+
+\textcolor{red}{光子气体}:
+光子静质量为零,$ S=1$,$J=2$,
+$ p=\frac{\varepsilon}{c}=\frac{h\nu}{c} $,能级准连续,
+$ g(\varepsilon)d\varepsilon = \frac{4\pi VJ}{(ch)^3}\varepsilon^2 d\varepsilon $, \ $ g(p)dp = \frac{4\pi VJ}{h^3}p^2 dp $, \ $ g(\nu)d\nu = \frac{4\pi VJ}{c^3}\nu^2 d\nu $,
+光子数不守恒($ \alpha=0 $), \ $ n_i = \frac{g_i}{e^{\beta\varepsilon_i}-1} $, \ $ n(\nu)d\nu = \frac{g(\nu)d\nu}{e^{\beta h\nu}-1} = \frac{8\pi V}{c^3}\frac{\nu^2}{e^{h\nu/kT}-1}d\nu $
+
+\textcolor{red}{Planck 公式:$\bar{E}(\nu,T)d\nu = h\nu n(\nu)d\nu =$$ \frac{8\pi V}{c^3}\frac{h\nu^3}{e^{h\nu/kT}-1}d\nu$ (高频时量子数趋于0,故无紫外灾难)}
+
+低频高温极限(Rayleigh-Jeans) $ \frac{h\nu}{kT}\ll 1 $,$ e^{\frac{h\nu}{kT}}\approx 1+\frac{h\nu}{kT} $,$ \bar{E}(\nu,T)d\nu \approx \frac{8\pi V}{c^3}kT\nu^2 d\nu $ 
+
+高频低温极限(Wien) $ \frac{h\nu}{kT}\gg 1 $,$ e^{\frac{h\nu}{kT}}-1\approx e^{\frac{h\nu}{kT}} $,$ \bar{E}(\nu,T)d\nu \approx \frac{8\pi V}{c^3}h\nu^3 e^{-h\nu/kT}d\nu $ 
+
+总能量 $ \bar{E}=\int_0^\infty \bar{E}(\nu,T)d\nu=bVT^4 $,$ b=\frac{8\pi^5 k^4}{15(hc)^3} $,$ u=\frac{\bar{E}}{V}=bT^4 \propto T^4 $
+总光子数 $ N = \int_0^\infty n(\nu)d\nu = \frac{8\pi V}{c^3}\int_0^\infty \frac{\nu^2}{e^{h\nu/kT}-1}d\nu $,$ \frac{N}{V}=8\pi \cdot 2.404(\frac{kT}{hc})^3 $
+
+特性函数 $\Phi(\alpha,\beta,y)=-\int_0^\infty \ln(1-e^{-\beta\varepsilon})g(\varepsilon)d\varepsilon$
+可得 $ \Phi(\beta,V) = \frac{8\pi^5 V}{45(hc)^3}\beta^{-3} $,$ \bar{E} = -\frac{\partial\Phi}{\partial\beta} = bVT^4 $(压强与能量成正比)
+$ P = \frac{1}{\beta}\frac{\partial\Phi}{\partial V} = \frac{1}{3}bT^4$,由于 $S=k(\Phi-\beta\frac{\partial\Phi}{\partial\beta}-\alpha\frac{\partial\Phi}{\partial\alpha})=\frac{4\pi^5 V}{45(hc)^3\beta^3}=\frac{4}{3}bVT^3$
+定容热容量 $ C_V = (\frac{\partial\bar{E}}{\partial T})_V = T(\frac{\partial S}{\partial T})_V = 4bVT^3 $,自由能 $F=\bar{E}-TS=-\frac{1}{3}\bar{E}$
+吉布斯函数 $ G = \bar{E}+PV-TS = 0 $,化学势 $ \mu = \frac{G}{N} = 0 $
+
+\textcolor{red}{声子}：
+晶格振动的能量量子,是玻色子,化学势 $\mu=0$.声子不断产生与湮灭,总数不守恒.$\varepsilon = h\nu$,$p = \hbar k$,$\varepsilon = v p$.
+
+\textcolor{red}{Debye 模型}：
+ $3N$ 个振动自由度视为 $3N$ 个独立声波模式,2个横波+1 个纵波,声速分为 $v_t$ 和 $v_l$.连续介质近似下,$g(\nu)d\nu = B \nu^2 d\nu,\quad B = 4\pi V\left(\frac{2}{v_t^3} + \frac{1}{v_l^3}\right)$.
+由于自由度有限,引入德拜截止频率 $\nu_D$,满足
+$\int_0^{\nu_D} g(\nu)d\nu = 3N$, \ $\nu_D = \left(\frac{9N}{B}\right)^{1/3}$.
+德拜温度 $\theta_D = \frac{h\nu_D}{k}$,德拜波长 $\lambda_D \approx 1.61\,a$（$a$ 为原子间距）.
+$n(\nu) = \frac{1}{e^{h\nu/kT} - 1}$, \ $E(T,V) = \int_0^{\nu_D} h\nu\, n(\nu)\, g(\nu) d\nu = \frac{9N}{y^3} kT \int_0^y \frac{x^3}{e^x - 1} dx$
+其中 $x = h\nu/kT$, $y = h\nu_D/kT = \theta_D/T$.
+
+\textcolor{red}{热容量}：
+高温极限 ($T \gg \theta_D$)：$E \approx 3NkT$, $C_V \approx 3Nk$
+低温极限 ($T \ll \theta_D$)：$E \approx \dfrac{3\pi^4}{5} Nk \dfrac{T^4}{\theta_D^3}$, $C_V \approx 3Nk \cdot \frac{4\pi^4}{5} \left(\frac{T}{\theta_D}\right)^3$.
+
+\textcolor{red}{费米能}:$\mu_0$或$\varepsilon_F$ 为 $T = 0K$ 时费米系统的化学势.在
+$T = 0K$ 时,低于 Fermi 能的能级全部被填满,高于 Fermi 能的能级全部空着.\textcolor{red}{物理意义}:$T = 0K$ 时电子占据态的最高能级,是电子占据态与非占据态的分界面.
+
+\textcolor{red}{Fermi 气体}:
+$T=0K$:完全简并,$ \lambda = \frac{h}{\sqrt{2\pi mkT}}\to \infty $,
+
+$ n\lambda^3 \to \infty $,$ n_i = \frac{g_i}{e^{\alpha+\beta\varepsilon_i}+1} $
+单粒子态平均粒子数 (量子态占据几率) $f_i = \frac{n_i}{g_i} = \frac{1}{e^{\alpha+\beta\varepsilon_i}+1} $,当$T\to0$时, $f_i = \frac{1}{e^{\frac{\varepsilon_i-\mu}{kT}}+1} = 1,\varepsilon_i < \mu_0;\frac{1}{2},\varepsilon_i = \mu_0;0,\varepsilon_i > \mu_0 $
+考虑 $ g(\varepsilon)d\varepsilon = \frac{2\pi V J (2m)^{3/2}}{h^3}\sqrt{\varepsilon}d\varepsilon = C V \sqrt{\varepsilon}d\varepsilon $,$ N = \sum_i n_i = \int_0^{\mu_0} g(\varepsilon)d\varepsilon = \frac{2}{3}CV\mu_0^{\frac{3}{2}} $, \ 
+$ \mu_0 = (\frac{3N}{2CV})^{\frac{2}{3}} = \frac{h^2}{2m}(\frac{3}{4\pi}\frac{N}{JV})^{\frac{2}{3}} $
+
+对于电子 $ S=1/2,J=2 $,$ \mu_0 = \frac{h^2}{8m}(\frac{3N}{\pi V})^{2/3} = \varepsilon_F $
+
+零点能 $\bar{E}_0 = \sum_i n_i \varepsilon_i = \int_0^{\mu_0} \varepsilon g(\varepsilon)d\varepsilon = \frac{2}{5}CV\mu_0^{5/2} $ 
+
+$= \frac{3}{5}N\mu_0$ , \ 
+$ \bar{\varepsilon}_0 = \frac{\bar{E}_0}{N} = \frac{3}{5}\mu_0 $,
+
+零点压强 $P_0 = -(\frac{\partial\bar{E}_0}{\partial V})_T = -(\frac{\partial\bar{E}_0}{\partial V}) = \frac{2}{3}\frac{\bar{E}_0}{V}$ ($\mu_0 \propto (\frac{3N}{2CV})^{2/3}$),$ P_0 = \frac{2}{5}\frac{N\mu_0}{V} $
+
+费米温度 $ T_F = \frac{\mu_0}{k} \sim 5\times 10^4 K $,$ T=0 $时$ W_F=1 $,故 $S_0 = k\ln W_F = 0$
+
+有限温度 $T\ll T_F$ 定性分析:粒子会被激发到高于 $\mu_0$ 的能级.
+$T\neq 0$ 时 $ \mu \neq \mu_0 $,但 $T\ll T_F$ 时,粒子分布只在 $\mu$ 附近能量宽度的 $2kT$ 范围内变化,这些粒子与总粒子数之比约为 $ \frac{kT}{\mu_0} $,被激发粒子热运动平均能量约为 $ 2kT $,$ \Delta E = $
+
+$\bar{E}(T,V)-\bar{E}(0,V) \approx(N\frac{kT}{\mu_0})2kT \propto T^2 $
+热容量 $ C_V =$
+
+$ (\frac{\partial\bar{E}}{\partial T})_V \approx 4Nk(\frac{kT}{\mu_0}) \propto T $,$ C_V \ll \frac{3}{2}Nk $ 且与 $T$ 成正比
+
+精确结果: $ C_V = (\frac{\partial\bar{E}}{\partial T})_V = \frac{\pi^2}{2}Nk(\frac{kT}{\mu_0}) $
+
+$\Phi(\alpha,\beta,V)=\frac{4}{15}CV\beta(-\alpha)^{5/2}[1+\frac{5\pi^2}{8}(-\frac{1}{\alpha})^2+\dots]$
+
+$\bar{P} = \frac{1}{\beta}\frac{\partial\Phi}{\partial V} = \bar{P}_0 [1+\frac{5}{12}\pi^2 (\frac{kT}{\mu_0})^2 + \dots]$
+
+$S=k(\Phi-\alpha\frac{\partial\Phi}{\partial\alpha}-\beta\frac{\partial\Phi}{\partial\beta})=Nk(\frac{\pi^2 kT}{2\mu_0})\propto T$
+
+\textcolor{red}{容器中自由粒子的能量与压强关系（推广）}:
+
+能-动关系与德布罗意关系：$\varepsilon = a p^l$,$p = |\vec{p}|$;$\vec{p} = \hbar \vec{k}$,得 $\varepsilon = a (\hbar |\vec{k}|)^l$.
+边长 $L$ 容器中（体积 $V = L^3$）,驻波条件：
+$k_x = \frac{n_x \pi}{L}, \quad k_y = \frac{n_y \pi}{L}, \quad k_z = \frac{n_z \pi}{L}$,
+故单粒子能量 $\varepsilon \propto |\vec{k}|^l \propto L^{-l} \propto V^{-l/3}$.
+
+$P = -\sum_i n_i \frac{\partial \varepsilon_i}{\partial V} 
+    = \sum_i n_i \frac{l \varepsilon_i}{3V} 
+    = \frac{l}{3V} \sum_i n_i \varepsilon_i 
+    = \frac{l E}{3V}.$
+    
+非相对论：$\varepsilon = \dfrac{p^2}{2m}$,$l=2$. \ 光子：$\varepsilon = cp$,$l=1$.
+
+\textcolor{red}{低温极限下,Bose子平均速率趋于0,而Fermi子则不是}
+
+% \textcolor{red}{半经典分布和 玻尔兹曼 分布的区别}:在半经典统计中,粒子仍然认为是不可
+% 区分的,故其微观状态数中没有因子 $N!$,它并不影响最可几分布,但在计算熵、
+% 自由能等宏观量时半经典分布和 玻尔兹曼 分布是不同的.三种分布区别:MB:
+% 粒子可区分,一个量子态上可容纳多个粒子.BE:粒子不可区分,一个量子态上
+% 可容纳多个粒子.FD:粒子不可区分,一个量子态上可容纳 1 个粒子.
+
+% \textcolor{red}{证明 BEC 中 $\partial\mu/\partial T < 0$}:
+% $N=\int_{0}^{\infty}\frac{g(\varepsilon)}{e^{\frac{\varepsilon-\mu}{kT}}-1}d\varepsilon=\frac{2\pi V}{h^{3}}(2m)^{\frac{3}{2}}\int_{0}^{\infty}\frac{\sqrt{\varepsilon}d\varepsilon}{e^{\frac{\varepsilon-\mu}{kT}}-1}$
+% $\frac{\partial\mu}{\partial T}=\frac{\frac{\partial}{\partial T}N}{\frac{\partial}{\partial\mu}N}=\frac{\frac{\partial}{\partial T}\int_{0}^{\infty}\frac{\sqrt{\varepsilon}d\varepsilon}{e^{\frac{\varepsilon-\mu}{kT}}-1}}{\frac{\partial}{\partial\mu}\int_{0}^{\infty}\frac{\sqrt{\varepsilon}d\varepsilon}{e^{\frac{\varepsilon-\mu}{kT}}-1}}=-\frac{\int_{0}^{\infty}\frac{\varepsilon-\mu}{kT^{2}}\frac{e^{\frac{\varepsilon-\mu}{kT}}\sqrt{\varepsilon}d\varepsilon}{(e^{\frac{\varepsilon-\mu}{kT}}-1)^{2}}}{\int_{0}^{\infty}\frac{1}{kT}\frac{e^{\frac{\varepsilon-\mu}{kT}}\sqrt{\varepsilon}d\varepsilon}{(e^{\frac{\varepsilon-\mu}{kT}}-1)^{2}}} < 0$
+
+% \textcolor{red}{推导 Maxwell 速度分布}:
+% $\varepsilon_{l}=\varepsilon^{t}+\varepsilon_{l}^{i}+u_{外}=\frac{1}{2m}(p_{x}^{2}+p_{y}^{2}+p_{z}^{2})+\varepsilon_{l}^{i}+u_{外}$,子能级简并度 $g_{i}=g_{l}^{i}\frac{1}{h^{3}}dxdydzdp_{x}dp_{y}dp_{z}$
+% 利用半经典分布 $n_{i}=g_{i}e^{-\alpha-\beta\varepsilon_{i}}$,可得 $n(x,y,z,p_{x},p_{y},p_{z})=\frac{1}{h^{3}}e^{-\alpha-\frac{\beta}{2m}(p_{x}^{2}+p_{y}^{2}+p_{z}^{2})}dp_{x}dp_{y}dp_{z}$
+% $[\int e^{-\beta u_{外}}dxdydz][\sum_{i}g_{l}^{i}e^{-\beta\varepsilon_{l}^{i}}]$,$N=\frac{e^{-\alpha}}{h^{3}}\iiint e^{-\frac{\beta}{2m}(p_{x}^{2}+p_{y}^{2}+p_{z}^{2})}dp_{x}dp_{y}dp_{z}[\int e^{-\beta u_{外}}dxdydz]$
+% $[\sum_{i}g_{l}^{i}e^{-\beta\varepsilon_{l}^{i}}]$,对 $x,y,z$ 积分 $n(p_{x},p_{y},p_{z})dp_{x}dp_{y}dp_{z}=N\frac{\exp[-\frac{1}{2mkT}(p_{x}^{2}+p_{y}^{2}+p_{z}^{2})]dp_{x}dp_{y}dp_{z}}{\iiint e^{-\frac{1}{2mkT}(p_{x}^{2}+p_{y}^{2}+p_{z}^{2})}dp_{x}dp_{y}dp_{z}}$
+% $=N(\frac{1}{2\pi mkT})^{\frac{3}{2}}\exp[-\frac{1}{2mkT}(p_{x}^{2}+p_{y}^{2}+p_{z}^{2})]dp_{x}dp_{y}dp_{z}$.由 $p=mv$ 可得关于 $v_{x},v_{y},v_{z}$ 表达式
+% 由 $dp_{x}dp_{y}dp_{z} \Rightarrow 4\pi p^{2}dp$,$dv_{x}dv_{y}dv_{z} \Rightarrow 4\pi v^{2}dv$ 可得关于 $p,v$ 表达式
+
+\end{multicols}
+\end{document}
